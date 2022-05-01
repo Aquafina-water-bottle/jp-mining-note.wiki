@@ -83,7 +83,7 @@ for additional information.
 **PA:** Short for "Pitch Accent".
 
 
-## What on earth am I looking at!?
+## What on Earth am I Looking at!? (Feature Summary)
 There are many things displayed by default just on the front side alone,
 so I would like to first go through how I personally use these.
 
@@ -109,10 +109,13 @@ in your note type.
 
 The backside is mostly self explanatory. We note the following features:
 * Images are zoomable by clicking on them.
-* Furigana can be shown by hovering over the full sentence.
+* Furigana is shown by hovering over the full sentence.
 * Due to the initial Yomichan field setup, the tested word is automatically highlighted.
 * All bolded entries in the definition are also highlighted, to make the bolded content stand out more.
 * Many collapsible fields exist to reduce vertical space usage.
+* The image size is automatically adjusted based off of the length of the definition
+  and the aspect ratio of the image.
+  Ideally, images should a 1:1 aspect ratio or higher (16:9 works the best).
 
 
 ## Modifying the Front Side
@@ -123,10 +126,7 @@ With this note type, you can test either the **entire sentence** or **just the w
 By default, the card tests just for the word, and it can be changed to a sentence card
 by toggling the `IsSentenceCard` field.
 
-
-| [[assets/vocab_vs_sentence_card.png]] |
-|:--:|
-| test |
+[[assets/vocab_vs_sentence_card.png]]
 
 
 #### Full control over the display
@@ -136,7 +136,7 @@ For example, I personally use the `Sentence` field to contain text for the entir
 If I want to test only a portion of the sentence, I put what I want to test into the `AltDisplay` field.
 
 
-(TODO) picture of difference between sentence
+[[assets/altdisplay.png]]
 
 
 One nice feature is that the AltDisplay has hoverable furigana text enabled by default.
@@ -144,7 +144,7 @@ I personally use this to insert furigana for certain names, since I'm usually no
 testing myself on how to read a name.
 
 
-(TODO) picture of furigana over a name
+[[assets/furigana_altdisplay.png]]
 
 
 Similarly, if you are using a vocab card, you can use `AltDisplay`
@@ -155,8 +155,9 @@ to show something that differs from the `Word` field.
 Finally, you can include a customized hint to show at the front of the card, by using the `Hint` field.
 This will show as a collapsible field at the front of card.
 
-(TODO) picture of a hint field
 
+
+[[assets/hint.png]]
 
 
 ## Modifying the Back Side
