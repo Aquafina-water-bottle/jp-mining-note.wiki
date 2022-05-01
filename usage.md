@@ -1,68 +1,4 @@
 
-# Creating the Cards
-I use a texthooker setup, which is able to extract subtitles or text into the browser.
-Once the text is on the browser, you can use Yomichan to select the word and create the
-Anki card.
-This texthooker setup works for most games, and any show with subtitle file.
-The texthooker process has already been explained in great detail by
-many other smart people in the following links:
-* [Texthooker basics](https://rentry.co/mining#browser)
-* [Texthooker basics & Visual Novels](https://learnjapanese.moe/vn/#playing-visual-novels-to-learn-japanese)
-
-The setup also works with video files if the video player supports automated copying of subtitles,
-and if you have the correct subtitle files.
-* MPV with either mpvacious or Immersive plugins supports this workflow, as detailed in the next section.
-* Many anime subtitle files can be found under
-[kitsuneko](https://kitsunekko.net/dirlist.php?dir=subtitles%2Fjapanese%2F).
-
-
-
-## Automating Pictures and Sentence Audio
-Yomichan is able to automatically generate everything EXCEPT the pictures and sentence audio
-from the media you are watching.
-Fortunately, exactly that can be automated as well.
-However, the tools to automate that will likely be slightly different for each individual
-user as it depends on their desired workflow.
-Instead of walking you through how to get these to work,
-I will instead provide a list of resources you can use.
-
-
-
-#### [mpvacious](https://github.com/Ajatt-Tools/mpvacious)
-* Cross platform plugin for [MPV](https://mpv.io/), a media player.
-* Given a subtitle file for a movie file, it can automatically add sentence audio and images with one `Ctrl+n` command.
-* I personally use this.
-
-#### [Immersive](https://github.com/Ben-Kerman/immersive)
-* A powerful alternative to the mpvacious plugin above, with certain different capabilities.
-* Can also be used to automatically extract sentence audio and pictures.
-
-#### [asbplayer](https://github.com/killergerbah/asbplayer)
-* Cross platform browser video player.
-* This also has card image and audio exporting capabilities.
-
-#### [ShareX](https://getsharex.com/)
-* Windows media recorder which can both take screenshots and record audio.
-* This can be automated to add audio and pictures to the most recently added anki card
-  by following the instructions
-  [here](https://rentry.co/mining#sharex).
-* Useful for things that don't have an easy way of getting audio, such as visual novels.
-* I personally use this.
-
-#### [ames](https://github.com/eshrh/ames)
-* ShareX alternative for Linux.
-* Primarily used to automate audio and picture extraction to the most recently added anki card.
-* I personally use this.
-
-#### [Ankiconnect for Android](https://github.com/KamWithK/AnkiconnectAndroid)
-* Allows the standard mining workflow for Android, including with Yomichan.
-
-#### [jidoujisho](https://github.com/lrorpilla/jidoujisho)
-* Android reader and media player, which can also create Anki cards.
-* Note that this app does not use Yomichan, which means that certain fields may not be filled automatically
-
-
-
 # Test What You Want: Card Options and Editing
 
 ## Definitions used
@@ -272,7 +208,7 @@ Cloze deletion cards are simply a fancy way of saying "fill-in-the-blank cards".
 To test yourself, you simply check if you can hear the correct word in the missing sections.
 
 To create a cloze deletion card, simply fill in the `SeparateClozeDeletionCard` field.
-The words that are selected are exactly the words that are bolded in the `Sentence` field.
+The words that are hidden are exactly the words that are bolded in the `Sentence` field.
 
 | [[assets/cloze_deletion_front.png]] |
 |:--:|

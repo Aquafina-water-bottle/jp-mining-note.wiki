@@ -2,8 +2,6 @@
 For this card type to work, some Anki addons are required to connect to external sources and to auto-generate
 certain fields.
 
-[test](usage)
-
 ## Required Anki Plugins
 To download all the required plugins, copy and paste the following numbers into the Add-ons window.
 (Tools →  Add-ons →  "Get Add-ons...")
@@ -383,8 +381,77 @@ to
 
 
 
+# Creating the Cards
+I use a texthooker setup, which is able to extract subtitles or text into the browser.
+Once the text is on the browser, you can use Yomichan to select the word and create the
+Anki card.
+This texthooker setup works for most games, and any show with subtitle file.
+The texthooker process has already been explained in great detail by
+many other smart people in the following links:
+* [Texthooker basics](https://rentry.co/mining#browser)
+* [Texthooker basics & Visual Novels](https://learnjapanese.moe/vn/#playing-visual-novels-to-learn-japanese)
+
+The setup also works with video files if the video player supports automated copying of subtitles,
+and if you have the correct subtitle files.
+* MPV with either mpvacious or Immersive plugins supports this workflow, as detailed in the next section.
+* Many anime subtitle files can be found under
+[kitsuneko](https://kitsunekko.net/dirlist.php?dir=subtitles%2Fjapanese%2F).
+
+
+
+## Automating Pictures and Sentence Audio
+If you've made it this far, then congratulations!
+Most fields of the cards have been automatically filled out, just from Yomichan alone!
+Yomichan is able to automatically generate everything **EXCEPT** the pictures and sentence audio
+from the media you are consuming.
+Fortunately, exactly that can be automated as well.
+
+However, the tools to automate that will likely be slightly different for each individual
+user as it depends on what media they consume, operating system / device, etc.
+Instead of walking you through how to get these to work,
+I will instead provide a list of resources you can use.
+Of course, this list is incomplete, and there could be tools better suited for your workflow.
+
+
+#### [mpvacious](https://github.com/Ajatt-Tools/mpvacious)
+* Cross platform plugin for [MPV](https://mpv.io/), a media player. Personally tested.
+* Given a subtitle file for a movie file, it can automatically add sentence audio and images with one `Ctrl+n` command.
+
+#### [Immersive](https://github.com/Ben-Kerman/immersive)
+* A powerful alternative to the mpvacious plugin above, with certain different capabilities.
+* Can also be used to automatically extract sentence audio and pictures.
+
+#### [asbplayer](https://github.com/killergerbah/asbplayer)
+* Cross platform browser video player.
+* This also has card image and audio exporting capabilities.
+
+#### [ShareX](https://getsharex.com/)
+* Windows media recorder which can both take screenshots and record audio. Personally tested.
+* This can be automated to add audio and pictures to the most recently added anki card
+  by following the instructions
+  [here](https://rentry.co/mining#sharex).
+* Useful for things that don't have an easy way of getting audio, such as visual novels.
+
+#### [ames](https://github.com/eshrh/ames)
+* ShareX alternative for Linux. Personally tested.
+* Primarily used to automate audio and picture extraction to the most recently added anki card.
+
+#### [Ankiconnect for Android](https://github.com/KamWithK/AnkiconnectAndroid)
+* Allows the standard mining workflow for Android, including with Yomichan.
+
+#### [jidoujisho](https://github.com/lrorpilla/jidoujisho)
+* Android reader and media player, which can also create Anki cards.
+* Note that this app does not use Yomichan, which means that certain fields may not be filled automatically
+
+
+
+
+
 # Conclusion
-* See usage.md to see how to create the cards
+If everything is setup correctly, then the difficult part is finally done!
+The cards can now be created at ease, and now all that's left is understanding how to
+use and edit the card itself.
+Head over to [Usage](usage) to see exactly that.
 
 
 
