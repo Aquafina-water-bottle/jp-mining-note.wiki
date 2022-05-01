@@ -1,2 +1,4 @@
-custom sidebar test
-[test](usage)
+### JP Mining Note
+
+[Setup](setup)
+[Usage](usage)
