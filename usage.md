@@ -87,12 +87,13 @@ for additional information.
 There are many things displayed by default just on the front side alone,
 so I would like to first go through how I personally use these.
 
-[[assets/nisemono_front_cropped.png]]
+[[assets/nisemono_front.png]]
 
 Breaking down the components of the above card:
 * The green circle indicates if and how I should test the pitch accent. This is explained in a later section.
 * The audio button plays the entire sentence audio.
 * There is a collapsible field to show the entire sentence, with its furigana readings.
+* The top right contains what is being tested (sentence or vocab card, and what level pitch accent is tested).
 
 To mark a card as correct, **NEITHER** the audio button and show entire sentence field should
 be used to assist in your answer. The reason why I have these in the front is because
@@ -103,7 +104,7 @@ If that is not useful for you, you are free to ignore or remove those sections e
 in your note type.
 
 
-(TODO picture of a vocab card, back side)
+[[assets/nisemono_back.png]]
 
 
 The backside is mostly self explanatory. We note the following features:
@@ -123,7 +124,9 @@ By default, the card tests just for the word, and it can be changed to a sentenc
 by toggling the `IsSentenceCard` field.
 
 
-(TODO) picture of vocab vs sentence cards
+| [[vocab_vs_sentence_card.png]] |
+|:--:|
+| test |
 
 
 #### Full control over the display
