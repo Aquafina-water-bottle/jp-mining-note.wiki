@@ -87,7 +87,7 @@ for additional information.
 There are many things displayed by default just on the front side alone,
 so I would like to first go through how I personally use these.
 
-(TODO picture of a vocab card, front side)
+![偽者](偽者_front.png)
 
 Breaking down the components of the above card:
 * The green circle indicates if and how I should test the pitch accent. This is explained in a later section.
