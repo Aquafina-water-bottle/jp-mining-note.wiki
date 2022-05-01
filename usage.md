@@ -124,7 +124,7 @@ By default, the card tests just for the word, and it can be changed to a sentenc
 by toggling the `IsSentenceCard` field.
 
 
-| [[vocab_vs_sentence_card.png]] |
+| [[assets/vocab_vs_sentence_card.png]] |
 |:--:|
 | test |
 
