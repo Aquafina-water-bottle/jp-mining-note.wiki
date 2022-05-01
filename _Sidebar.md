@@ -11,9 +11,9 @@
 * [Front Side Modification](usage#modifying-the-front-side)
 * [Back Side Modification](usage#modifying-the-back-side)
 * [Testing Pitch Accent](usage#testing-pitch-accent)
-* [Cloze Deletion Cards](setup#automating-pictures-and-sentence-audio)
-* [Miscellaneous](setup#automating-pictures-and-sentence-audio)
-* [Reference](setup#automating-pictures-and-sentence-audio)
+* [Cloze Deletion Cards](usage#cloze-deletion-cards)
+* [Miscellaneous](usage#miscellaneous-notes)
+* [Reference](usage#anki-field-reference)
 
 
 ### [Customization](customization) (TODO)
