@@ -1,4 +1,4 @@
 ### JP Mining Note
 
-[Setup](setup)
-[Usage](usage)
+* [Setup](setup)
+* [Usage](usage)
