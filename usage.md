@@ -130,7 +130,7 @@ by toggling the `IsSentenceCard` field.
 
 | [[assets/vocab_vs_sentence_card.png]] |
 |:--:|
-| An example with a bocab card at the top and a sentence card at the bottom. |
+| An example with a vocab card at the top and a sentence card at the bottom. |
 
 
 #### Full control over the display
@@ -268,7 +268,20 @@ See below on what this looks like: (TODO)
 
 
 ## Cloze Deletion Cards
-TODO
+Cloze deletion cards are simply a fancy way of saying "fill-in-the-blank cards".
+To test yourself, you simply check if you can hear the correct word in the missing sections.
+
+To create a cloze deletion card, simply fill in the `SeparateClozeDeletionCard` field.
+The words that are selected are exactly the words that are bolded in the `Sentence` field.
+
+| [[assets/cloze_deletion_front.png]] |
+|:--:|
+| The highlighted words are automatically hidden. Note that this cards has two hidden words. |
+
+| [[assets/cloze_deletion_back.png]] |
+|:--:|
+| The back side of the card. Note that I edited the reading field to include two words. |
+
 
 
 ## Miscellaneous Notes
