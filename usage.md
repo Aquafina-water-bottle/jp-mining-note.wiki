@@ -90,7 +90,8 @@ so I would like to first go through how I personally use these.
 [[assets/nisemono_front.png]]
 
 Breaking down the components of the above card:
-* The green circle indicates if and how I should test the pitch accent. This is explained in a later section.
+* The green circle indicates if and how I should test the pitch accent.
+  This is explained in [a later section](usage#testing-pitch-accent).
 * The audio button plays the entire sentence audio.
 * There is a collapsible field to show the entire sentence, with its furigana readings.
 * The top right contains what is being tested (sentence or vocab card, and what level pitch accent is tested).
@@ -126,7 +127,10 @@ With this note type, you can test either the **entire sentence** or **just the w
 By default, the card tests just for the word, and it can be changed to a sentence card
 by toggling the `IsSentenceCard` field.
 
-[[assets/vocab_vs_sentence_card.png]]
+
+| [[assets/vocab_vs_sentence_card.png]] |
+|:--:|
+| An example with a bocab card at the top and a sentence card at the bottom. |
 
 
 #### Full control over the display
@@ -136,7 +140,10 @@ For example, I personally use the `Sentence` field to contain text for the entir
 If I want to test only a portion of the sentence, I put what I want to test into the `AltDisplay` field.
 
 
-[[assets/altdisplay.png]]
+| [[assets/altdisplay.png]] |
+|:--:|
+| Notice how the section at the bottom (`Sentence`) is different from the tested sentence at the top. |
+
 
 
 One nice feature is that the AltDisplay has hoverable furigana text enabled by default.
@@ -144,7 +151,9 @@ I personally use this to insert furigana for certain names, since I'm usually no
 testing myself on how to read a name.
 
 
-[[assets/furigana_altdisplay.png]]
+| [[assets/furigana_altdisplay.png]] |
+|:--:|
+| A picture of the front display, with the cursor over the text. |
 
 
 Similarly, if you are using a vocab card, you can use `AltDisplay`
@@ -156,8 +165,9 @@ Finally, you can include a customized hint to show at the front of the card, by 
 This will show as a collapsible field at the front of card.
 
 
-
-[[assets/hint.png]]
+| [[assets/hint.png]] |
+|:--:|
+| Showcasing how hints are shown and hidden. Hints are hidden by default. |
 
 
 ## Modifying the Back Side
@@ -169,21 +179,6 @@ if one wants to put down more notes about the card.
 The `AdditionalNotes` field is useful if you want to put down even more notes,
 but keep it in a collapsible field to reduce vertical space.
 I personally use it to write down the context of the scene, among other things.
-
-
-
-#### Furigana Syntax
-The `SentenceReading` field has automatically generated furigana, which can be incorrect at times.
-Editing furigana is simple; the syntax for furigana is straight forward
-and is best shown with examples:
-
-`不審者[ふしんしゃ]` →  <ruby>不審者<rt>ふしんしゃ</rt></ruby>
-
-`怪[あや]しげな 悪魔[あくま]` →  <ruby>怪<rt>あや</rt></ruby>しげな<ruby>悪魔<rt>あくま</rt></ruby>
-
-Notice that a space is required to the left of the first kanji to indicate what characters the furigana goes over. If there is no space, the second example will look like the following:
-<ruby>怪<rt>あや</rt></ruby><ruby>しげな悪魔<rt>あくま</rt></ruby>
-
 
 
 
@@ -211,7 +206,11 @@ and that is word level and sentence level pitch accent.
 How this card indicates what pitch accent is tested is by the PA indicator, which is a colored circle
 to the left of the sentence or word.
 
-(picture)
+
+| [[assets/pa_indicator_circles.png]] |
+|:--:|
+| The possible circles to the left of the display. |
+
 
 Here are what the colors represent:
 
@@ -227,8 +226,11 @@ Here are what the colors represent:
 
 If you ever forget what the colors mean, you can hover your mouse over the circle to
 get a description of what is being tested.
+Alternatively, you can look at the top right of the screen and look at the value after the `/`.
 
-(TODO picture)
+| [[assets/pa_indicator_hover.png]] |
+|:--:|
+| The PA indicator when the cursor hovers over it. |
 
 Finally, here is how to select what pitch accent being tested:
 * By default, the entire display is tested.
