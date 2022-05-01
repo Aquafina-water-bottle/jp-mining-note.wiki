@@ -2,7 +2,7 @@
 For this card type to work, some Anki addons are required to connect to external sources and to auto-generate
 certain fields.
 
-[test](../usage)
+[test](usage)
 
 ## Required Anki Plugins
 To download all the required plugins, copy and paste the following numbers into the Add-ons window.
