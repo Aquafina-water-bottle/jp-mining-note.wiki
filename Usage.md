@@ -1,7 +1,7 @@
 
-# Test What You Want: Card Options and Editing
+This entire section is dedicated to testing exactly what you want, through card options and editing.
 
-## Definitions used
+# Definitions used
 **Binary Field:**
 A field that checks whether it is filled or not with any value, say `1`.
 The default is implied by the name of the field, and a value of "true" means that the field is filled.
@@ -19,7 +19,7 @@ for additional information.
 **PA:** Short for "Pitch Accent".
 
 
-## What on Earth am I Looking at!? (Feature Summary)
+# What on Earth am I Looking at!? (Feature Summary)
 There are many things displayed by default just on the front side alone,
 so I would like to first go through how I personally use these.
 
@@ -55,10 +55,10 @@ The backside is mostly self explanatory. We note the following features:
   Ideally, images should a 1:1 aspect ratio or higher (16:9 works the best).
 
 
-## Modifying the Front Side
+# Modifying the Front Side
 
 
-#### Sentence or vocab cards?
+## Sentence or vocab cards?
 With this note type, you can test either the **entire sentence** or **just the word** itself.
 By default, the card tests just for the word, and it can be changed to a sentence card
 by toggling the `IsSentenceCard` field.
@@ -69,7 +69,7 @@ by toggling the `IsSentenceCard` field.
 | An example with a vocab card at the top and a sentence card at the bottom. |
 
 
-#### Full control over the display
+## Full control over the display
 Vocab cards show the `Word` field and sentence cards show the `Sentence` fields by default.
 However, you can modify what is exactly shown in the front by using the `AltDisplay` field.
 For example, I personally use the `Sentence` field to contain text for the entire audio clip.
@@ -96,7 +96,7 @@ Similarly, if you are using a vocab card, you can use `AltDisplay`
 to show something that differs from the `Word` field.
 
 
-#### Hints
+## Hints
 Finally, you can include a customized hint to show at the front of the card, by using the `Hint` field.
 This will show as a collapsible field at the front of card.
 
@@ -106,7 +106,7 @@ This will show as a collapsible field at the front of card.
 | Showcasing how hints are shown and hidden. Hints are hidden by default. |
 
 
-## Modifying the Back Side
+# Modifying the Back Side
 Not much has to be said about modifying the back side of the card.
 
 The `PrimaryDefinition` field contains the main content, and should be the main field to edit
@@ -119,23 +119,23 @@ I personally use it to write down the context of the scene, among other things.
 
 
 
-## Testing Pitch Accent
+# Testing Pitch Accent
 This note type provides many options to target exactly what parts of pitch accent
 you want to test yourself on. Let's start out with the basics...
 
-#### "Wait, I don't want to test pitch accent!!"
+## "Wait, I don't want to test pitch accent!!"
 
 If you do not want to test pitch accent,
 all you have to do is fill the `PADoNotShowInfoLegacy` by default.
 This will remove the PA indicator at the front of the card,
 and you can now safely ignore this entire section.
 
-#### "I want to make a transition to test pitch accent at some point..."
+## "I want to make a transition to test pitch accent at some point..."
 
 See (TODO) on how I recommend exactly this.
 
 
-#### Of course I want to test pitch accent!"
+## Of course I want to test pitch accent!"
 
 Great! There are two main levels of pitch accent that can be tested with this note,
 and that is word level and sentence level pitch accent.
@@ -179,7 +179,7 @@ Finally, here is how to select what pitch accent being tested:
   Similarly, if a PA sentence card is created, then the default card only tests the word pitch accent.
 
 
-##### What Pitch Accent is tested (summary)
+#### What Pitch Accent is tested (summary)
 The following shows the logic of how pitch accent is tested:
 (TODO flowchart instead of if statements)
 ```
@@ -194,7 +194,7 @@ else:
 ```
 
 
-##### Modifying Pitch Accent
+#### Modifying Pitch Accent
 Editing the content in `WordPitch` requires some special attention.
 To preserve the style and get expected results, you must use `Ctrl + Shift + x` when editing the field,
 and edit the html tags directly. Use other cards as examples of what the html should look like.
@@ -211,7 +211,7 @@ one can bold the unused pitch accents to grey them out.
 
 
 
-## Cloze Deletion Cards
+# Cloze Deletion Cards
 Cloze deletion cards are simply a fancy way of saying "fill-in-the-blank cards".
 To test yourself, you simply check if you can hear the correct word in the missing sections.
 
@@ -230,7 +230,7 @@ The words that are hidden are exactly the words that are bolded in the `Sentence
 
 
 
-## Miscellaneous Notes
+# Miscellaneous Notes
 * The contents of `Comment` does not appear in any card.
   You can use this to write down anything that you don't want to be shown in any card.
 * The `Positions` field is populated with the pitch accent positions
@@ -243,7 +243,7 @@ The words that are hidden are exactly the words that are bolded in the `Sentence
   pitch accent generated in `WordPitch` is "correct", in case of any doubts.
 
 
-## Anki Field Reference
+# Anki Field Reference
 The following table provides a quick reference of what each field does.
 If you are new to this card format, I recommend reading the above sections first
 to better understand how the cards can be edited in the first place.
@@ -257,7 +257,7 @@ and fields marked with a `*` are binary fields that can be customized by the use
 | **WordReading**            | Tested word with hiragana readings |
 | **WordPitch**              | Word pitch info generated by the "AJT Pitch" Accent plugin |
 | **PrimaryDefinition**      | The first group of definitions, shown automatically at the back of the card. I usually add to this field to place any information necessary to understand the card. |
-| **Sentence**               | The full sentence. The tested word is indicated automatically by bolding being bolded. To test more than one word, bold more words. |
+| **Sentence**               | The full sentence. The tested word is indicated automatically by being bolded. To test more than one word, bold said words. |
 | **SentenceReading**        | The above sentence with furigana automatically generated from the "AJT Furigana" plugin. |
 |  AltDisplay                | An alternate display for either the word or sentence card. Use this to override what is shown in the front of the card. |
 |  AltDisplayPASentenceCard  | Equivalent to the above, specifically for the Sentence Pitch Accent card (if it exists). |
@@ -282,40 +282,4 @@ and fields marked with a `*` are binary fields that can be customized by the use
 
 
 
-
-
-# Customization
-TODO add further details
-TODO put this in some other document
-
-## Changing default value for a binary field
-* option A: rename field, swap `#` and `^` in card type
-* option B: just default in yomichan
-  * may require batch scripting to change existing cards, TODO show sample python code of batch scripting
-
-## Customization Tips
-* not testing pitch accent? set `PADoNotShowInfoLegacy` to filled (or change default value)
-* Want to make the default card a sentence card? Change default value of `IsSentenceCard`.
-* starting to test pitch accent? (what I recommend) create separate cards
-   * word -> word (and sentence if fully understood now)
-   * sentence -> word/sentence
-   * all future cards test word pitch accent
-* Remember that anki cards are fully customizable!
-   Feel free to use as much or as little of of my cards as you want!
-
-
-
-# Other
-
-## Anki Tips
-* how to remove empty cards (link to anki)
-* editing a field's html: ctrl+shift+x
-* want to add a duplicate word? Change the `Word` field to something different and add the card
-   * If the card was a vocab card, make sure to change the `AltDisplay` field to match the word
-
-## Other Resources
-* animecards site
-* themoeway -> yomichan section
-* https://ankiweb.net/shared/info/1557722832
-* https://github.com/Ajatt-Tools/AnkiNoteTypes
 

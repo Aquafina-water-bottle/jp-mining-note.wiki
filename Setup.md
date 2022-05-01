@@ -399,7 +399,7 @@ and if you have the correct subtitle files.
 
 
 
-## Automating Pictures and Sentence Audio
+# Automating Pictures and Sentence Audio
 If you've made it this far, then congratulations!
 Most fields of the cards have been automatically filled out, just from Yomichan alone!
 Yomichan is able to automatically generate everything **EXCEPT** the pictures and sentence audio
