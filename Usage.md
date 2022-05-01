@@ -164,9 +164,11 @@ If you ever forget what the colors mean, you can hover your mouse over the circl
 get a description of what is being tested.
 Alternatively, you can look at the top right of the screen and look at the value after the `/`.
 
+
 | [[assets/pa_indicator_hover.png]] |
 |:--:|
 | The PA indicator when the cursor hovers over it. |
+
 
 Finally, here is how to select what pitch accent being tested:
 * By default, the entire display is tested.
@@ -200,7 +202,13 @@ and edit the html tags directly. Use other cards as examples of what the html sh
 The `WordPitch` field may have more than one pitch accent for a given word.
 To choose which pitch accent is correct to the sentence,
 one can bold the unused pitch accents to grey them out.
-See below on what this looks like: (TODO)
+
+
+
+| [[assets/bold_pa.png]] |
+|:--:|
+| The section on the left is bolded to grey it out. |
+
 
 
 ## Cloze Deletion Cards
@@ -210,9 +218,11 @@ To test yourself, you simply check if you can hear the correct word in the missi
 To create a cloze deletion card, simply fill in the `SeparateClozeDeletionCard` field.
 The words that are hidden are exactly the words that are bolded in the `Sentence` field.
 
+
 | [[assets/cloze_deletion_front.png]] |
 |:--:|
 | The highlighted words are automatically hidden. Note that this cards has two hidden words. |
+
 
 | [[assets/cloze_deletion_back.png]] |
 |:--:|
