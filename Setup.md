@@ -4,7 +4,7 @@ and export cards with this card type.
 Note that this setup is primarly PC based,
 and requires **Anki** and **Yomichan** for the main card creation process.
 
-If you are on PC (Windows, MacOS, Linux), this setup should work.
+If you are on PC (Windows, MacOS, Linux), **the following setup should work**.
 Otherwise, see the following sections to see how the cards should be filled
 with your card exporter:
 * [Yomichan Fields](setup#yomichan-fields)

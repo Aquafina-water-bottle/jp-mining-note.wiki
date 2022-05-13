@@ -16,6 +16,6 @@
 * [Reference](usage#anki-field-reference)
 
 
-### [Customization](customization) (TODO)
+### [FAQ](faq) (TODO)
 
-### FAQ (TODO)
+### [Other](other) (TODO)

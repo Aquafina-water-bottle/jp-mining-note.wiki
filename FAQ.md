@@ -4,14 +4,12 @@ You are absolutely free to tear the code apart and make these card formats your 
 
 
 # How do I get rid of all of this pitch accent info?
-TODO
-* link to "don't want to test pitch accent" section
-
+See [here](usage#wait-i-dont-want-to-test-pitch-accent).
 
 
 
 # How do I change the default value of a binary field?
-There are two main options here:
+You have two main options:
 
 **Option A:** You can simply fill the field in Yomichan.
 When any new card is created, the option will be defaulted to true.
@@ -33,15 +31,30 @@ here are the following steps:
 
 
 # What is the point of the `PASilence` field?
-TODO hack, see reference
+It's a hack to not play audio even if you setup your Anki client to do so.
+See the `PASilence` field in the [field reference](usage#anki-field-reference) for more information
 
+
+# The replay audio button does not work as expected?
+This is a bug related to the above.
+Unfortunately, I can't find another way to selectively suppress audio from playing,
+so the bug is here to stay until a better solution is found.
+
+
+
+<!--
+I'm still not 100% sure what the best way to test pitch accent is,
+so this section is removed until then
 
 # How would I transition to test pitch accent with this note type?
+Note that this answer is my personal opinion on how this should be done.
+
 TODO
 * starting to test pitch accent? (what I recommend) create separate cards
    * word -> word (and sentence if fully understood now)
    * sentence -> word/sentence
    * all future cards test word pitch accent
 
+-->
 
 
