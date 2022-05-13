@@ -1,3 +1,16 @@
+
+This entire section is dedicated to providing the minimal setup to properly create
+and export cards with this card type.
+Note that this setup is primarly PC based,
+and requires **Anki** and **Yomichan** for the main card creation process.
+
+If you are on PC (Windows, MacOS, Linux), this setup should work.
+Otherwise, see the following sections to see how the cards should be filled
+with your card exporter:
+* [Yomichan Fields](setup#yomichan-fields)
+* [Anki Field Reference](usage#anki-field-reference)
+
+
 # Anki Setup
 For this card type to work, some Anki addons are required to connect to external sources and to auto-generate
 certain fields.
@@ -101,21 +114,6 @@ Required for Yomichan and most other Anki-related automated tasks to work.
 I use the default config that comes with the plugin.
 
 
-## Optional Anki Plugins
-
-These plugins assist in card creation, but are ultimately optional.
-* Paste Images As WebP [(link)](https://ankiweb.net/shared/info/1151815987)
-* Yomichan Forvo Server [(link)](https://ankiweb.net/shared/info/580654285)
-
-## Optional: Separate Pitch Accent Deck
-If you want card types to go to a different deck by default, you can change it by doing the following:
-
-Browse
-→  Cards
-→  Card Type selector (top of the screen)
-→  (choose pitch accent card type)
-→  Options
-→  Deck Override
 
 More info can be found in the official Anki Documentation
 [here](https://docs.ankiweb.net/templates/intro.html?highlight=override#the-templates-screen).
@@ -436,15 +434,38 @@ Of course, this list is incomplete, and there could be tools better suited for y
 * ShareX alternative for Linux. Personally tested.
 * Primarily used to automate audio and picture extraction to the most recently added anki card.
 
-#### [Ankiconnect for Android](https://github.com/KamWithK/AnkiconnectAndroid)
-* Allows the standard mining workflow for Android, including with Yomichan.
-
 #### [jidoujisho](https://github.com/lrorpilla/jidoujisho)
 * Android reader and media player, which can also create Anki cards.
 * Note that this app does not use Yomichan, which means that certain fields may not be filled automatically
 
 
 
+# OPTIONAL Yomichan & Anki Setup
+
+## Audio Sources
+TheMoeWay documents two setups for getting audio:
+* [Locally donwloaded audio files](https://learnjapanese.moe/yomichan/#offline-audio-server)
+    so one does not need to download it each time.
+    Another advantage of this setup is that one does not need to wait to download audio files,
+    which makes card creation significantly faster.
+* [Forvo](https://learnjapanese.moe/yomichan/#bonus-adding-forvo-extra-audio-source)
+    as a backup audio source, in case previous sources do not have audio.
+
+
+## Anki Plugin(s)
+These plugin(s) assist in card creation, but are ultimately optional.
+* Paste Images As WebP [(link)](https://ankiweb.net/shared/info/1151815987)
+
+
+## Separate Pitch Accent Deck
+If you want card types to go to a different deck by default, you can change it by doing the following:
+
+Browse
+→  Cards
+→  Card Type selector (top of the screen)
+→  (choose pitch accent card type)
+→  Options
+→  Deck Override
 
 
 # Conclusion

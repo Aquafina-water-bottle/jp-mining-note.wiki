@@ -19,7 +19,7 @@ for additional information.
 **PA:** Short for "Pitch Accent".
 
 
-# What on Earth am I Looking at!? (Feature Summary)
+# What on earth am I looking at!? (Feature Summary)
 There are many things displayed by default just on the front side alone,
 so I would like to first go through how I personally use these.
 
@@ -136,7 +136,7 @@ and you can now safely ignore this entire section.
 See (TODO) on how I recommend exactly this.
 
 
-## Of course I want to test pitch accent!"
+## "Of course I want to test pitch accent!"
 
 Great! There are two main levels of pitch accent that can be tested with this note,
 and that is word level and sentence level pitch accent.
@@ -203,6 +203,13 @@ and edit the html tags directly. Use other cards as examples of what the html sh
 The `WordPitch` field may have more than one pitch accent for a given word.
 To choose which pitch accent is correct to the sentence,
 one can bold the unused pitch accents to grey them out.
+
+
+#### Modifying Pitch Accent Sentence Cards
+The field `AltDisplayPASentenceCard` exists to customize the display of the
+PA sentence card, if it exists.
+It works similarly to `AltDisplay`, and takes priority over `AltDisplay`
+in the PA sentence card.
 
 
 
