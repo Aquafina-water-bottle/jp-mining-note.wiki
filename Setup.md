@@ -149,6 +149,7 @@ To edit the fields that Yomichan will automatically fill out, do the following:
 |  AltDisplayPASentenceCard  |                                                   |
 |  AdditionalNotes           |                                                   |
 |  Hint                      |                                                   |
+|  HintNotHidden             |                                                   |
 | *IsSentenceCard            |                                                   |
 | *PASeparateWordCard        |                                                   |
 | *PASeparateSentenceCard    |                                                   |
@@ -440,14 +441,20 @@ Of course, this list is incomplete, and there could be tools better suited for y
 
 
 
-# OPTIONAL Yomichan & Anki Setup
+# Optional Yomichan & Anki Setup
 
 ## Audio Sources
 TheMoeWay documents two setups for getting audio:
-* [Locally donwloaded audio files](https://learnjapanese.moe/yomichan/#offline-audio-server)
-    so one does not need to download it each time.
-    Another advantage of this setup is that one does not need to wait to download audio files,
-    which makes card creation significantly faster.
+* If you have 3.5gb of free space, you can use
+    [locally donwloaded audio files](https://learnjapanese.moe/yomichan/#offline-audio-server).
+    This is useful in two ways:
+
+    * You are able to get word audio regardless of internet connection.
+    * Card creation is significantly faster (for me personally, it reduced card creation time from around 5 seconds to less than half a second.)
+
+  Note that if you are using linux,
+  unzip the files with the following command: `unzip -O shift-jis filename.zip`
+
 * [Forvo](https://learnjapanese.moe/yomichan/#bonus-adding-forvo-extra-audio-source)
     as a backup audio source, in case previous sources do not have audio.
 

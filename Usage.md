@@ -107,6 +107,9 @@ This will show as a collapsible field at the front of card.
 | Showcasing how hints are shown and hidden. Hints are hidden by default. |
 
 
+If you do not want the hint to be hidden by default, you can use the `HintNotHidden` field instead.
+
+
 # Modifying the Back Side
 Not much has to be said about modifying the back side of the card.
 
@@ -271,6 +274,7 @@ and fields marked with a `*` are binary fields that can be customized by the use
 |  AltDisplayPASentenceCard  | Equivalent to the above, specifically for the Sentence Pitch Accent card (if it exists). |
 |  AdditionalNotes           | A collapsible field to place text that you don't want to show up automatically in the back side of the card. This is to save vertical scrolling space used by the PrimaryDefinition field. I use this to field to write down the context of the scene, miscellaneous grammar notes, etc. |
 |  Hint                      | A collapsible field shown at the front of the card. |
+|  HintNotHidden             | A field shown at the front of the card. This is the equivalent of the `Hint` field above, but it is not enclosed in a collapsable section. In other words, its content is immediately shown. |
 | *IsSentenceCard            | Whether the card tests the entire sentence or word. <br> *Default:* Tests only the word (i.e. the default card is a vocab card). |
 | *PASeparateWordCard        | Whether we create another card to test just the pitch accent of the word. Also sets the PA Indicator of the main card to not test anything. <br> *Default:* No. |
 | *PASeparateSentenceCard    | Whether we create another card to test the pitch accent of the entire sentence. Also sets the PA Indicator of the main card to test only the word. <br> *Default:* No. |
