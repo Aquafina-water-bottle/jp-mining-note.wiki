@@ -7,8 +7,16 @@ TODO
    * If the card was a vocab card, make sure to change the `AltDisplay` field to match the word
 
 # Other Resources
-* animecards site
-* themoeway -> yomichan section
-* https://ankiweb.net/shared/info/1557722832
-* https://github.com/Ajatt-Tools/AnkiNoteTypes
-* https://rentry.co/lazyXel
+* [Animecards Yomichan setup](https://animecards.site/yomichansetup/)
+    * [Their Anki note type](https://ankiweb.net/shared/info/151553357)
+* [TheMoeWay Yomichan setup](https://learnjapanese.moe/yomichan/)
+* [Example Anki cards](https://ankiweb.net/shared/info/1557722832)
+    * My note type is technically a heavily modified (to the point of being completely rewritten)
+      version of this.
+* [More example cards](https://github.com/Ajatt-Tools/AnkiNoteTypes)
+* [Xelieu's mining guide](https://rentry.co/lazyXel)
+* [stegatxins0's mining Guide](https://rentry.co/mining)
+
+# Contact Me!
+I'm most active on Discord at `Aquafina water bottle#3026`.
+I exist on the TheMoeWay and Refold (Japanese) servers.
