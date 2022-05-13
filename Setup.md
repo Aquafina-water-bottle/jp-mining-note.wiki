@@ -11,6 +11,17 @@ with your card exporter:
 * [Anki Field Reference](usage#anki-field-reference)
 
 
+
+# Getting the cards
+(TODO) releases page
+
+After you download the cards, import them by navigating to Anki by doing the following:
+
+File (top left) →  Import...
+
+With this, you should see multiple example cards in your anki deck.
+
+
 # Anki Setup
 For this card type to work, some Anki addons are required to connect to external sources and to auto-generate
 certain fields.
@@ -69,6 +80,7 @@ The important things to change in the config are `generate_on_note_add`, `fields
     }
 
 </details>
+<br>
 
 #### AJT Pitch Accent
 [(Link)](https://ankiweb.net/shared/info/1225470483)
@@ -107,6 +119,7 @@ The important things to change in the config are `generate_on_note_add`,
     }
 
 </details>
+<br>
 
 #### AnkiConnect
 [(Link)](https://ankiweb.net/shared/info/2055492159)
@@ -467,7 +480,7 @@ These plugin(s) assist in card creation, but are ultimately optional.
 ## Separate Pitch Accent Deck
 If you want card types to go to a different deck by default, you can change it by doing the following:
 
-Browse
+Browse (top middle)
 →  Cards
 →  Card Type selector (top of the screen)
 →  (choose pitch accent card type)
