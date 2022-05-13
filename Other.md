@@ -15,7 +15,8 @@ TODO
       version of this.
 * [More example cards](https://github.com/Ajatt-Tools/AnkiNoteTypes)
 * [Xelieu's mining guide](https://rentry.co/lazyXel)
-* [stegatxins0's mining Guide](https://rentry.co/mining)
+* [stegatxins0's mining guide](https://rentry.co/mining)
+* [Cade's guide to optimizing Anki](https://cademcniven.com/posts/20210410/)
 
 # Contact Me!
 I'm most active on Discord at `Aquafina water bottle#3026`.
