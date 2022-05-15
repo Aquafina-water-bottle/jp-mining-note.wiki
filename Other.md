@@ -16,6 +16,7 @@ TODO
 * [More example cards](https://github.com/Ajatt-Tools/AnkiNoteTypes)
 * [Xelieu's mining guide](https://rentry.co/lazyXel)
 * [stegatxins0's mining guide](https://rentry.co/mining)
+* [Shiki's mining workflow (with ASBPlayer)](https://docs.google.com/document/d/e/2PACX-1vQuEAoZFoJbULZzCJ3_tW7ayT_DcQl9eDlrXMnuPGTwDk62r5fQrXak3ayxBsEgkL85_Z-YY5W4yUom/pub)
 * [Cade's guide to optimizing Anki](https://cademcniven.com/posts/20210410/)
 
 # Contact Me!

@@ -7,7 +7,6 @@ You are absolutely free to tear the code apart and make these card formats your 
 See [here](usage#wait-i-dont-want-to-test-pitch-accent).
 
 
-
 # How do I change the default value of a binary field?
 You have two main options:
 
@@ -27,6 +26,13 @@ here are the following steps:
 * Rename the field `IsSentenceCard` →  `IsVocabCard`
 * Replace all instances of `{{#IsVocabCard}}` →  `{{^IsVocabCard}}`
 * Replace all instances of `{{^IsVocabCard}}` →  `{{#IsVocabCard}}`
+
+
+
+# The Show/Hide button doesn't do anything.
+The show/hide button requires that the displayed sentence has a bolded element.
+For example, this means if the currently displayed sentence comes from the `AltDisplay`
+field and nothing in that field is bolded, then the show/hide button will do nothing.
 
 
 

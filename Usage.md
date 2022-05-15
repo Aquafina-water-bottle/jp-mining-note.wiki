@@ -20,10 +20,13 @@ for additional information.
 
 
 # What on earth am I looking at!? (Feature Summary)
-There are many things displayed by default just on the front side alone,
-so I would like to first go through how I personally use these.
+A lot is displayed by default just on the front side alone,
+so understanding how these are used is essential to properly using the main card type.
 
-[[assets/nisemono_front.png]]
+
+| [[assets/nisemono_front.png]] |
+|:--:|
+| Example vocab card (front) |
 
 Breaking down the components of the above card:
 * The green circle indicates if and how I should test the pitch accent.
@@ -32,7 +35,8 @@ Breaking down the components of the above card:
 * There is a collapsible field to show the entire sentence, with its furigana readings.
 * The top right contains what is being tested (sentence or vocab card, and what level pitch accent is tested).
 
-To mark a card as correct, **NEITHER** the audio button and show entire sentence field should
+How I mark the card as correct is the following:
+**NEITHER** the audio button and show entire sentence field should
 be used to assist in your answer. The reason why I have these in the front is because
 if I have an answer that I'm not confident in, or if this is the first time I see the card,
 I use these fields to test my hearing before I flip the card and see the true answer on the back side.
@@ -41,18 +45,37 @@ If that is not useful for you, you are free to ignore or remove those sections e
 in your note type.
 
 
-[[assets/nisemono_back.png]]
+(TODO) show difference in sentence card with the show/hide button
+
+Above is an example of a sentence card, that tests word level pitch accent.
+Apart from the displayed content, the main difference between a sentence and vocab card
+is the `Show` button.
+This button is only showed for this specific type of card
+(sentence card + word level pitch accent),
+and this button is used to reveal the unknown word.
+
+(TODO) when "show" is clicked
+
+How I mark the card as correct is the following:
+After guessing the meaning of the card, if I don't know what the unknown word is,
+I reveal what the hidden word is using the `Show` button.
+Afterwards, I guess the pitch accent of the word.
+
+
+| [[assets/nisemono_back.png]] |
+|:--:|
+| Example vocab card (back) |
 
 
 The backside is mostly self explanatory. We note the following potentially non-obvious features:
-* Images are zoomable by clicking on them.
-* Furigana is shown by hovering over the full sentence.
+* Images are zoomable by clicking on them, including Yomichan-imported images.
+* Furigana is shown by hovering over the sentence (right above the definitions.)
 * The tested word is automatically highlighted.
 * All bolded entries in the definition are also highlighted, to make the bolded content stand out more.
 * Many collapsible sections exist to reduce vertical space usage.
 * The image size is automatically adjusted based off of the length of the definition
   and the aspect ratio of the image.
-  Ideally, images should a 1:1 aspect ratio or wider (16:9 works the best).
+  Ideally, images should a 1:1 aspect ratio or wider, and 16:9 works the best.
 
 
 # Modifying the Front Side
@@ -115,11 +138,13 @@ Not much has to be said about modifying the back side of the card.
 
 The `PrimaryDefinition` field contains the main content, and should be the main field to edit
 if one wants to put down more notes about the card.
+I personally use this to write down important grammar points, pitch accent info, etc.
+on top of the defintions.
 
 The `AdditionalNotes` field is useful if you want to put down even more notes,
 but keep it in a collapsible field to reduce vertical space.
-I personally use it to write down the context of the scene, among other things.
-
+I personally use it to write down the context of the scene,
+and other notes that aren't completely crutial to understanding the tested content.
 
 
 
@@ -127,20 +152,33 @@ I personally use it to write down the context of the scene, among other things.
 This note type provides many options to target exactly what parts of pitch accent
 you want to test yourself on. Let's start out with the basics...
 
-## "Wait, I don't want to test pitch accent!!"
 
+## "Wait, I don't want to test pitch accent!!"
 If you do not want to test pitch accent,
 all you have to do is fill the `PADoNotShowInfoLegacy` by default.
 This will remove the PA indicator at the front of the card,
 and you can now safely ignore this entire section.
 
-## "I want to make a transition to test pitch accent at some point..."
 
-See (TODO) on how I recommend exactly this.
+<!--
+## "I want to make a transition to test pitch accent at some point..."
+**(WIP)**
+This section is a WIP,
+because I'm not 100% sure what the best way to test pitch accent is as of writing this.
+It might change in the future.
+
+My current recommendation is to batch create separate word PA and sentence PA cards
+from your existing cards, and review those in a separate deck
+Afterwards, every new card should test at least word pitch accent,
+and have a separate sentence PA card....
+This is 100% doable with this note type, as long as you have a way to batch edit cards
+(I personally use python scripting for that.)
+
+To understand how to test pitch accent with these cards, see the section below:
+-->
 
 
 ## "Of course I want to test pitch accent!"
-
 Great! There are two main levels of pitch accent that can be tested with this note,
 and that is word level and sentence level pitch accent.
 How this card indicates what pitch accent is tested is by the PA indicator, which is a colored circle
