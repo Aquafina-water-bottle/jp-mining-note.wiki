@@ -35,10 +35,9 @@ For example, this means if the currently displayed sentence comes from the `AltD
 field and nothing in that field is bolded, then the show/hide button will do nothing.
 
 
-
 # What is the point of the `PASilence` field?
 It's a hack to not play audio even if you setup your Anki client to do so.
-See the `PASilence` field in the [field reference](usage#anki-field-reference) for more information
+See the `PASilence` field in the [field reference](usage#anki-field-reference) for more information.
 
 
 # The replay audio button does not work as expected?
@@ -46,6 +45,21 @@ This is a bug related to the above.
 Unfortunately, I can't find another way to selectively suppress audio from playing,
 so the bug is here to stay until a better solution is found.
 
+
+# Sentence or Vocab cards?
+Surprisingly, there's a lot of debate on this within the community.
+In short,
+[many](http://www.alljapaneseallthetime.com/blog/10000-sentences-why/)
+[people](https://refold.la/roadmap/stage-2/a/basic-sentence-mining#Mine-Sentences-Not-Words)
+prefer sentence cards, whereas
+[many](https://learnjapanese.moe/guide/#mining)
+[others](https://animecards.site/ankicards/#sentence-cards-vs-anime-cards)
+prefer vocab cards.
+Hell,
+[some people](https://tatsumoto.neocities.org/blog/discussing-various-card-templates.html#targeted-sentence-cards-or-mpvacious-cards)
+even use a funny combination of both.
+Instead of giving a direct answer,
+I would advise you to test all of them out to see which works best for you.
 
 
 <!--
