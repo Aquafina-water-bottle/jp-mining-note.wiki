@@ -176,6 +176,7 @@ To edit the fields that Yomichan will automatically fill out, do the following:
 |  Graph                     | `{pitch-accent-graphs}`                           |
 |  Position                  | `{pitch-accent-positions}`                        |
 |  PASilence                 | `[sound:silence.wav]`                             |
+|  FrequenciesStylized       | `{freq-stylized}`                                 |
 |  SecondaryDefinition       | `{glossary-monolingual-first}`                    |
 |  ExtraDefinitions          | `{glossary-extra}`                                |
 |  Comment                   |                                                   |
@@ -189,7 +190,7 @@ preferences.** I personally like separating the pitch accent card by default, he
 has the `PASeparateSentenceCard` field filled in (say, with `1` in Yomichan).
 More info on how to configure the default values is shown (TODO)
 
-Markers like `{glossary-bilingual-first}` is not provided by Yomichan by default.
+Note that markers like `{glossary-bilingual-first}` is not provided by Yomichan by default.
 This will be explained in the section below.
 
 
@@ -337,6 +338,24 @@ To make the new markers usable, do the following:
 
     {{~/inline~}}
 
+    {{#*inline "s"}}{{/inline}}
+    {{#*inline "freq-stylized"}}
+        {{~#if (op ">" definition.frequencies.length 0)~}}
+            <div class="frequencies">
+            {{~#each definition.frequencies~}}
+                <div class="frequencies__group" data-details="{{~dictionary~}}"> {{~s~}}
+                    <div class="frequencies__number"> {{~s~}}
+                        <span class="frequencies__number-inner">{{~frequency~}}</span> {{~s~}}
+                    </div> {{~s~}}
+                    <div class="frequencies__dictionary"> {{~s~}}
+                        <span class="frequencies__dictionary-inner"></span> {{~s~}}
+                    </div> {{~s~}}
+                </div>
+            {{~/each~}}
+            </div>
+        {{~/if~}}
+    {{/inline}}
+
 </details>
 <br>
 
@@ -452,6 +471,9 @@ Of course, this list is incomplete, and there could be tools better suited for y
 * Android reader and media player, which can also create Anki cards.
 * Note that this app does not use Yomichan, which means that certain fields may not be filled automatically
 
+#### [mokuro](https://github.com/kha-white/mokuro)
+* This is not something that can automatically add images or audio to your cards,
+  BUT it allows you to use popup-dictionaries like Yomichan on manga.
 
 
 # Optional Yomichan & Anki Setup

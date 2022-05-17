@@ -320,12 +320,13 @@ and fields marked with a `*` are binary fields that can be customized by the use
 | *PADoNotTest               | Sets the PA indicator to not test anything. <br> *Default:* False. (We do indeed test the pitch accent) |
 | *PADoNotShowInfoLegacy     | Completely removes the PA indicator. In other words, pitch accent is completely ignored, and implicitly goes untested. <br> *Default:* False (the PA indicator is always present). |
 | *SeparateClozeDeletionCard | Whether we create another card to test just the hearing of the word. <br> *Default:* No. |
-| **Picture**                | Extracted / cusotm photo of the scene |
+| **Picture**                | Extracted / custom photo of the scene |
 | **WordAudio**              | Yomichan generated word audio |
 | **SentenceAudio**          | Extracted sentence audio. Can be blank |
 | **Graph**                  | Pitch accent graphs |
 | **Position**               | Pitch accent positions (which mora contains the downstep). <br> NOTE: This field is currently unused. |
 | **PASilence**              | Should be exactly `[sound:silence.wav]`. This field is present specifically to utilize an Anki hack to not automatically play audio, overriding the deck preferences if it says that audio is automatically played. **DO NOT CHANGE THIS!** Note that this hack does NOT work on Ankidroid, and this hack makes the replay audio button not function as expected. |
+| **FrequenciesStylized**    | Exports all frequencies in a stylized list to show on the back side of all Anki cards. |
 | **SecondaryDefinition**    | Secondary group of definitions, in a collapsible field, if it exists. Useful for monolingual transitions. |
 | **ExtraDefinitions**       | Any other extra definitions, in a collapsible field, if it exists. |
 |  Comment                   | Text that is not shown in any card. This is a place where you can write down notes without affecting the card itself. |
