@@ -338,7 +338,9 @@ To make the new markers usable, do the following:
 
     {{~/inline~}}
 
+
     {{#*inline "s"}}{{/inline}}
+
     {{#*inline "freq-stylized"}}
         {{~#if (op ">" definition.frequencies.length 0)~}}
             <div class="frequencies">
@@ -348,7 +350,9 @@ To make the new markers usable, do the following:
                         <span class="frequencies__number-inner">{{~frequency~}}</span> {{~s~}}
                     </div> {{~s~}}
                     <div class="frequencies__dictionary"> {{~s~}}
-                        <span class="frequencies__dictionary-inner"></span> {{~s~}}
+                        <span class="frequencies__dictionary-inner"> {{~s~}}
+                            <span class="frequencies__dictionary-inner2">{{~dictionary~}}</span> {{~s~}}
+                        </span> {{~s~}}
                     </div> {{~s~}}
                 </div>
             {{~/each~}}
@@ -374,6 +378,9 @@ Selects the first monolingual dictionary found.
 
 `{glossary-extra}`:
 All other dictionaries found that is not the first bilingual and first monolingual dictionary found.
+
+`{freq-stylized}`:
+This contains the frequency info, and extra css-info required to display the frequency info.
 
 
 **NOTE:** The template code works specifically for if the bilingual dictionaries you use are either
