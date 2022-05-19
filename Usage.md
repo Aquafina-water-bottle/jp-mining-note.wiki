@@ -92,6 +92,14 @@ by toggling the `IsSentenceCard` field.
 | An example with a vocab card at the top and a sentence card at the bottom. |
 
 
+(WARNING: EXPERIMENTAL)
+I recently added a field called `IsHybridCard`,
+to experiment with a card type that is similar to a combination of the generic vocab sentence card.
+Until I am happy with the format, this section will remain mostly blank,
+and only the relevant sections under the [reference](usage#anki-field-reference) will be updated.
+THIS FORMAT IS SUBJECT TO CHANGE, USE WITH CAUTION.
+
+
 ## Full control over the display
 Vocab cards show the `Word` field and sentence cards show the `Sentence` fields by default.
 However, you can modify what is exactly shown in the front by using the `AltDisplay` field.
@@ -314,6 +322,7 @@ and fields marked with a `*` are binary fields that can be customized by the use
 |  Hint                      | A collapsible field shown at the front of the card. |
 |  HintNotHidden             | A field shown at the front of the card. This is the equivalent of the `Hint` field above, but it is not enclosed in a collapsable section. In other words, its content is immediately shown. |
 | *IsSentenceCard            | Whether the card tests the entire sentence or word. <br> *Default:* Tests only the word (i.e. the default card is a vocab card). |
+| *IsHybridCard              | (EXPERIMENTAL, SUBJECT TO CHANGE) A hybrid word/sentence card type, formally called the "Fallback Card" as defined [here](https://tatsumoto.neocities.org/blog/discussing-various-card-templates.html#fallback-cards). This is a word card, but allows seeing the sentence if you require additional context, by hovering over the word. The main difference between this and a vocab card is that you do NOT fail the card if you require the sentence to understand the word. <br> *Default:* Tests only the word (i.e. the default card is a vocab card). <br> *Note:* A card can only be one of: Hybrid, Sentence, Vocab. If a card is marked as a Sentence and Hybrid card in the fields, it will be a Hybrid card only.|
 | *PASeparateWordCard        | Whether we create another card to test just the pitch accent of the word. Also sets the PA Indicator of the main card to not test anything. <br> *Default:* No. |
 | *PASeparateSentenceCard    | Whether we create another card to test the pitch accent of the entire sentence. Also sets the PA Indicator of the main card to test only the word. <br> *Default:* No. |
 | *PATestOnlyWord            | Whether we test the pitch accent of only the word. <br> *Default:* No. (We test the pitch accent of the entire sentence or word ⸺   as according to `IsSentenceCard`)|
