@@ -399,6 +399,27 @@ to
 (op "||" (op "||" (op "===" dictionary "JMdict (English)") (op "===" dictionary "新和英") ) (op "===" dictionary "AmazingDictionary") )
 ```
 
+#### Customizing Frequency List Entries
+You may have noticed that in the sample screenshots (TODO),
+the frequency list dictionary name is shortened.
+This is done in CSS, and if you want to shorten your own frequency dictionaries,
+you will have to add to the styling sheet of the card.
+Sample code to shorten the `Innocent Ranked` to `Inn.` is shown below:
+```
+.frequencies__group[data-details="Innocent Ranked"] .frequencies__dictionary .frequencies__dictionary-inner .frequencies__dictionary-inner2 {
+  display: none;
+}
+.frequencies__group[data-details="Innocent Ranked"] .frequencies__dictionary .frequencies__dictionary-inner:after {
+  content: "Inn.";
+}
+```
+
+If you want to outright not show a frequency list entry, you can do the following:
+```
+.frequencies__group[data-details="Innocent Ranked"] {
+  display: none;
+}
+```
 
 
 
