@@ -130,7 +130,7 @@ Until I am happy with the possible formats,
 |-------------|-----------|-------------|------------|
 | Vocab       | Low       | Fast        | High       |
 | Sentence    | High      | Slow        | Medium     |
-| Hybrid (V)  | High      | Medium      | Low        |
+| Hybrid (V)  | High      | Medium-Fast | Low        |
 | Hybrid (S)  | Medium    | Slow        | Medium     |
 
 * motivation behind word cards:
