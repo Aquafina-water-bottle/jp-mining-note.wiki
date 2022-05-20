@@ -165,6 +165,7 @@ To edit the fields that Yomichan will automatically fill out, do the following:
 |  HintNotHidden             |                                                   |
 | *IsSentenceCard            |                                                   |
 | *IsHybridCard              |                                                   |
+| *HybridIsSentenceCard      |                                                   |
 | *PASeparateWordCard        |                                                   |
 | *PASeparateSentenceCard    |                                                   |
 | *PATestOnlyWord            |                                                   |
