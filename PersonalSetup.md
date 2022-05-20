@@ -15,6 +15,7 @@
 |  HintNotHidden             |                                                   |
 | *IsSentenceCard            |                                                   |
 | *IsHybridCard              |                                                   |
+| *HybridIsSentenceCard      |                                                   |
 | *PASeparateWordCard        |                                                   |
 | *PASeparateSentenceCard    | `1`                                               |
 | *PATestOnlyWord            |                                                   |
