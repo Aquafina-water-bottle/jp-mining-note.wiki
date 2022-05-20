@@ -140,7 +140,9 @@ Until I am happy with the possible formats,
   * drawback: more difficult than most other card types, therefore retention is lowered
 * motivation behind sentence cards:
   * better mimics what you'll be seeing, i.e. words with context
-  * great for when you want to test grammar points, or other details in a sentence
+  * great for when you want to test:
+    * grammar points (generally requires context to understand the meaning)
+    * other details in a sentence
   * drawback: tests many things, slow review times, may memorize words based purely off of context
 * motivation behind hybrid (sentence) cards:
   * very similar to sentence cards
@@ -148,12 +150,12 @@ Until I am happy with the possible formats,
   * for me, great when:
      * you want to test a sentence,
      * tested word is at the far end of the sentence, and
-     * it contains kanji that I don't recognize
+     * it contains kanji that I don't recognize / not familiar with
   * drawback: slightly increases review time and difficulty compared to sentence cards
 * motivation behind hybrid (word) cards (compared to word cards):
   * explained in the fallback card post
   * great overall card type for when the tested word does not fall into any of the above categories
-  * tl;dr faster reviews + benefits of sentence cards
+  * tl;dr faster reviews with the benefits of sentence cards (context)
   * drawback: slightly increases review time compared to word cards
 
 
