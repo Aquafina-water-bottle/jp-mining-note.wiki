@@ -101,70 +101,15 @@ The entire sentence is shown at the front.
 |:--:|
 | An example with a vocab card at the top and a sentence card at the bottom. |
 
-
-## (EXPERIMENTAL) Hybrid
-I recently added a field called `IsHybridCard`,
-to experiment with a card type that is similar to a combination of the generic vocab sentence card.
-Until I am happy with the possible formats,
-**THIS FORMAT IS SUBJECT TO CHANGE, USE WITH CAUTION.**
-
-**Hybrid (Vocab) Card**
-* Formally called the "Fallback Card" as defined [here](https://tatsumoto.neocities.org/blog/discussing-various-card-templates.html#fallback-cards)
-* This is a word card, but allows seeing the sentence if you require additional context, by hovering over the word.
-* The main difference between this and a vocab card is that you do NOT fail the card if you require the sentence to understand the word.
-* how to tell the difference between a hybrid card and a vocab card: a yellow underline is present under the word for a hybrid card
-
-**Hybrid (Sentence) Card**
-* functionally the same as the above, but you test different things
-* how to test:
-  * guess the reading without hovering over the word
-  * after guessing the reading, hover over the word and test as if it was a sentence card
-  * TODO: make this a click to show instead of a hover to show (and make sure the clicking is togglable)
-* how to tell the difference between hybrid word and hybrid sentence: the underline will be white instead of yellow
-
-
-## discussion of the various card types so far
-* will likely remove this section at some point, or if not, have to clean up
-
-|  Card Type  | Retention | Review time | Difficulty |
-|-------------|-----------|-------------|------------|
-| Vocab       | Low       | Fast        | High       |
-| Sentence    | High      | Slow        | Medium     |
-| Hybrid (V)  | High      | Medium-Fast | Low        |
-| Hybrid (S)  | Medium    | Slow        | Medium     |
-
-* motivation behind word cards:
-  * very fast review times
-  * great for concrete nouns and words that do not require context to be understood
-    (i.e. words like pillar, bell, Hokkaido, etc.)
-  * drawback: more difficult than most other card types, therefore retention is lowered
-* motivation behind sentence cards:
-  * better mimics what you'll be seeing, i.e. words with context
-  * great for when you want to test:
-    * grammar points (generally requires context to understand the meaning)
-    * other details in a sentence
-  * drawback: tests many things, slow review times, may memorize words based purely off of context
-* motivation behind hybrid (sentence) cards:
-  * very similar to sentence cards
-  * recognize the word without context to avoid context-dependent memories
-  * for me, great when:
-     * you want to test a sentence,
-     * tested word is at the far end of the sentence, and
-     * it contains kanji that I don't recognize / not familiar with
-  * drawback: slightly increases review time and difficulty compared to sentence cards
-* motivation behind hybrid (word) cards (compared to word cards):
-  * explained in the fallback card post
-  * great overall card type for when the tested word does not fall into any of the above categories
-  * tl;dr faster reviews with the benefits of sentence cards (context)
-  * drawback: slightly increases review time compared to word cards
-
+## EXPERIMENTAL card types
+This section and some other sections will be expanded in the future,
+once I am happy with the resulting card types.
+These are currently (bullet point) documented [here](experimental).
 
 
 # Modifying the Front Side
 The default card type is a vocab card.
 * To change the card to a sentence card, toggle the `IsSentenceCard` field.
-* To change the card to a hybrid (vocab) card, toggle the `IsHybridCard` field.
-* To change the card to a hybrid (sentence) card, toggle the `IsHybridCard` and `HybridIsSentenceCard` field.
 
 
 ## Full control over the display
@@ -389,8 +334,7 @@ and fields marked with a `*` are binary fields that can be customized by the use
 |  Hint                      | A collapsible field shown at the front of the card. |
 |  HintNotHidden             | A field shown at the front of the card. This is the equivalent of the `Hint` field above, but it is not enclosed in a collapsable section. In other words, its content is immediately shown. |
 | *IsSentenceCard            | Whether the card tests the entire sentence or word. <br> *Default:* Tests only the word (i.e. the default card is a vocab card). |
-| *IsHybridCard              | (EXPERIMENTAL, SUBJECT TO CHANGE) A hybrid word/sentence card type. Explained under card types (TODO link) <br> *Default:* Tests only the word (i.e. the default card is a vocab card). <br> *Note:* A card can only be one of: Hybrid, Sentence, Vocab. If a card is marked as a Sentence and Hybrid card in the fields, it will be a Hybrid card only.|
-| *HybridIsSentenceCard      | Changes the hybrid card into a sentence hybrid card. Explained under card types (TODO link). |
+| *IsHybridCard              | [EXPERIMENTAL](experimental) (wip) |
 | *PASeparateWordCard        | Whether we create another card to test just the pitch accent of the word. Also sets the PA Indicator of the main card to not test anything. <br> *Default:* No. |
 | *PASeparateSentenceCard    | Whether we create another card to test the pitch accent of the entire sentence. Also sets the PA Indicator of the main card to test only the word. <br> *Default:* No. |
 | *PATestOnlyWord            | Whether we test the pitch accent of only the word. <br> *Default:* No. (We test the pitch accent of the entire sentence or word ⸺   as according to `IsSentenceCard`)|
