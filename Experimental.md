@@ -148,6 +148,17 @@ current flowchart:
                 * *(yes)* -> **fallback**
                 * *(no)* -> **hybrid (word) card**
 
+The above flowchart has sections based on perceived difficulty,
+which is difficult to assess during card creation, and can really only be assessed
+during the anki reviews.
+The next flowchart is a simplified version of the above specifically during card creation
+(to prevent headaches and all)
+
+* what do you want to test?
+    * *(sentence)* -> **regular sentence card**
+    * *(word)* -> is it a concrete noun?
+        * *(yes)* -> **vocab card**
+        * *(no)* -> **hybrid (word) card**
 
 <!--
 
