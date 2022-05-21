@@ -2,7 +2,6 @@
 Until I am happy with the possible formats,
 **THIS FORMAT IS SUBJECT TO CHANGE, USE WITH CAUTION.**
 
-
 ## Targeted Sentence Card (TSC)
 * Officially defined [here](https://tatsumoto.neocities.org/blog/discussing-various-card-templates.html#targeted-sentence-cards-or-mpvacious-cards)
 * the display is the same as a sentence card, but you highlight the word
@@ -45,14 +44,24 @@ Until I am happy with the possible formats,
 
 **fields based off of card type:** (using this for now)
 
-| IsSentenceCard | IsTSCCard | IsHybridCard | IsFallbackCard | Result (Card Type) |
-|----------------|-----------|--------------|----------------|--------------------|
-|                |           |              |                | Vocab Card         |
-| x              |           |              |                | Sentence Card      |
-|                | x         |              |                | TSC                |
-|                |           | x            |                | Hybrid Vocab       |
-| x              |           | x            |                | Hybrid Sentence    |
-|                |           |              | x              | Fallback Card      |
+| IsSentenceCard | IsTargetedContextCard | IsHybridCard | IsFallbackCard | Result (Card Type) |
+|----------------|-----------------------|--------------|----------------|--------------------|
+|                |                       |              |                | Vocab Card         |
+| x              |                       |              |                | Sentence Card      |
+|                | x                     |              |                | TSC                |
+|                |                       | x            |                | Hybrid Vocab       |
+| x              |                       | x            |                | Hybrid Sentence    |
+|                |                       |              | x              | Fallback Card      |
+
+
+## Order:
+* TSC
+* Fallback
+* Hybrid
+* Sentence
+* (default) Vocab
+
+
 
 ## discussion of the various card types so far
 * will likely remove this section at some point, or if not, have to clean up
@@ -60,41 +69,58 @@ Until I am happy with the possible formats,
 
 |  Card Type  | Retention  | Review Time | Difficulty | Retention outside Anki |
 |-------------|------------|-------------|------------|------------------------|
-| Vocab       | ＊         | ＊          | ＊＊＊＊＊ | ＊＊＊＊＊             |
-| Sentence    | ＊＊＊＊＊ | ＊＊＊＊＊  | ＊＊＊     | ＊＊＊＊               |
+| Vocab       | ＊＊       | ＊          | ＊＊＊＊＊ | ＊＊＊＊＊             |
+| Sentence    | ＊＊＊＊＊ | ＊＊＊＊＊  | ＊＊＊     | ＊＊＊                 |
 | Fallback    | ＊＊＊＊＊ | ＊＊        | ＊         | ＊＊＊＊               |
 | Hybrid (V)  | ＊＊＊     | ＊＊        | ＊＊＊＊   | ＊＊＊＊＊             |
 | Hybrid (S)  | ＊＊＊     | ＊＊＊＊＊  | ＊＊＊     | ＊＊＊＊＊             |
 | TSC         | ＊＊＊＊＊ | ＊          | ＊         | ＊＊＊                 |
 
-disambiguation:
-* review time: 5 stars = takes a long time
-* difficulty: 5 stars = very difficult
+disambiguation: (1 star to 5 stars)
+* retention: low retention ー high retention, in anki
+* review time: takes little to review ー takes a long time to review
+* difficulty: easy difficulty ー hard difficulty
 
 * motivation behind word cards:
   * very fast review times
   * great for concrete nouns and words that do not require context to be understood
     (i.e. words like pillar, bell, Hokkaido, etc.)
   * drawback: more difficult than most other card types, therefore retention is lowered
+
 * motivation behind sentence cards:
   * better mimics what you'll be seeing, i.e. words with context
   * great for when you want to test:
     * grammar points (generally requires context to understand the meaning)
     * other details in a sentence
   * drawback: tests many things, slow review times, may memorize words based purely off of context
-* motivation behind hybrid (sentence) cards:
-  * very similar to sentence cards
+
+* motivation behind hybrid (word) cards:
+  * very similar to vocab cards
   * recognize the word without context to avoid context-dependent memories
-  * for me, great when:
-     * you want to test a sentence,
+  * slightly easier than vocab cards 
+  * great when:
+     * you want to test a word but requires context, or when want to make a vocab card easier
+  * drawback: slightly increases review time and difficulty compared to sentence cards
+  * TODO: make this the "default" for myself personally, outside concrete nouns
+
+* motivation behind hybrid (sentence) cards:
+  * very similar to hybrid (word) cards but also tests the entire sentence
+  * great when:
+     * you want to test a sentence, and
      * tested word is at the far end of the sentence, and
      * it contains kanji that I don't recognize / not familiar with
-  * drawback: slightly increases review time and difficulty compared to sentence cards
-* motivation behind hybrid (word) cards (compared to word cards):
+  * yes, it covers only a very specific use case
+  * drawback: greatly increases review time (about the same as a sentence card) and difficulty compared to sentence cards
+
+* motivation behind fallback cards (compared to word cards):
   * explained in the fallback card post
   * great overall card type for when the tested word does not fall into any of the above categories
   * tl;dr faster reviews with the benefits of sentence cards (context)
   * drawback: slightly increases review time compared to word cards
+
+* I don't know good uses for TSCs with the above cards atm
+* I believe most TSCs can be replaced with fallback cards
+* depends on individual preference ig? TODO
 
 <!--
 
