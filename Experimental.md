@@ -119,9 +119,10 @@ motivation behind the new card types:
   * tl;dr faster reviews with the benefits of sentence cards (context)
   * drawback: slightly increases review time compared to word cards
 
-* I don't know good uses for TSCs with the above cards atm
-* I believe most TSCs can be replaced with fallback cards
-* depends on individual preference ig? TODO
+* motivation behind TSCs:
+  * I don't know good uses for TSCs with the above cards atm
+  * I believe most TSCs can be replaced with fallback cards
+  * depends on individual preference ig? TODO
 
 <!--
 
