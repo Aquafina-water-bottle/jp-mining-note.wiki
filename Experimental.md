@@ -38,14 +38,14 @@ Until I am happy with the possible formats,
 
 **fields based off of functionality:**
 
-| IsSentenceCard | HighlightWord | IsHybridCard | HybridHoverMode | Result (Card Type) |
-|----------------|---------------|--------------|-----------------|--------------------|
-|                |               |              |                 | Vocab Card         |
-| x              |               |              |                 | Sentence Card      |
-| x              | x             |              |                 | TSC                |
-|                |               | x            |                 | Hybrid Sentence    |
-|                | x             | x            |                 | Hybrid Vocab       |
-|                | x             | x            | x               | Fallback Card      |
+| Display Sentence | Highlight Word | Shows word & sentence | Hover | Result (Card Type) |
+|------------------|----------------|-----------------------|-------|--------------------|
+|                  |                |                       |       | Vocab Card         |
+| x                |                |                       |       | Sentence Card      |
+| x                | x              |                       |       | TSC                |
+|                  |                | x                     |       | Hybrid Sentence    |
+|                  | x              | x                     |       | Hybrid Vocab       |
+|                  | x              | x                     | x     | Fallback Card      |
 * easier to program and extend to create new card types
 * more difficult to create the proper type for the user
 
