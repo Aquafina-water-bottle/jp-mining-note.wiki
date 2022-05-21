@@ -335,6 +335,8 @@ and fields marked with a `*` are binary fields that can be customized by the use
 |  HintNotHidden             | A field shown at the front of the card. This is the equivalent of the `Hint` field above, but it is not enclosed in a collapsable section. In other words, its content is immediately shown. |
 | *IsSentenceCard            | Whether the card tests the entire sentence or word. <br> *Default:* Tests only the word (i.e. the default card is a vocab card). |
 | *IsHybridCard              | [EXPERIMENTAL](experimental) (wip) |
+| *IsFallbackCard            | EXPERIMENTAL (wip) |
+| *IsTargetedContextCard     | EXPERIMENTAL (wip) |
 | *PASeparateWordCard        | Whether we create another card to test just the pitch accent of the word. Also sets the PA Indicator of the main card to not test anything. <br> *Default:* No. |
 | *PASeparateSentenceCard    | Whether we create another card to test the pitch accent of the entire sentence. Also sets the PA Indicator of the main card to test only the word. <br> *Default:* No. |
 | *PATestOnlyWord            | Whether we test the pitch accent of only the word. <br> *Default:* No. (We test the pitch accent of the entire sentence or word ⸺   as according to `IsSentenceCard`)|
