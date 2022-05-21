@@ -81,6 +81,7 @@ disambiguation: (1 star to 5 stars)
 * review time: takes little to review ー takes a long time to review
 * difficulty: easy difficulty ー hard difficulty
 
+motivation behind the new card types:
 * motivation behind word cards:
   * very fast review times
   * great for concrete nouns and words that do not require context to be understood
