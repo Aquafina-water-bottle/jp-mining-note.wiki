@@ -465,7 +465,7 @@ If you've made it this far, then congratulations!
 Most fields of the cards have been automatically filled out, just from Yomichan alone!
 Yomichan is able to automatically generate everything **EXCEPT** the pictures and sentence audio
 from the media you are consuming.
-Fortunately, exactly that can be automated as well.
+Fortunately, that can be automated as well.
 
 However, the tools to automate that will likely be slightly different for each individual
 user as it depends on what media they consume, operating system / device, etc.
@@ -474,36 +474,36 @@ I will instead provide a list of resources you can use.
 Of course, this list is incomplete, and there could be tools better suited for your workflow.
 
 
-#### [mpvacious](https://github.com/Ajatt-Tools/mpvacious)
-* Cross platform plugin for [MPV](https://mpv.io/), a media player. Personally tested.
+[**mpvacious**](https://github.com/Ajatt-Tools/mpvacious)
+* Plugin for [MPV](https://mpv.io/), a cross platform media player. Personally tested.
 * Given a subtitle file for a movie file, it can automatically add sentence audio and images with one `Ctrl+n` command.
 
-#### [Immersive](https://github.com/Ben-Kerman/immersive)
+[**Immersive**](https://github.com/Ben-Kerman/immersive)
 * A powerful alternative to the mpvacious plugin above, with certain different capabilities.
 * Can also be used to automatically extract sentence audio and pictures.
 
-#### [asbplayer](https://github.com/killergerbah/asbplayer)
+[**asbplayer**](https://github.com/killergerbah/asbplayer)
 * Cross platform browser video player.
 * This also has card image and audio exporting capabilities.
 
-#### [ShareX](https://getsharex.com/)
+[**ShareX**](https://getsharex.com/)
 * Windows media recorder which can both take screenshots and record audio. Personally tested.
 * This can be automated to add audio and pictures to the most recently added anki card
   by following the instructions
   [here](https://rentry.co/mining#sharex).
 * Useful for things that don't have an easy way of getting audio, such as visual novels.
 
-#### [ames](https://github.com/eshrh/ames)
+[**ames**](https://github.com/eshrh/ames)
 * ShareX alternative for Linux. Personally tested.
 * Primarily used to automate audio and picture extraction to the most recently added anki card.
 
-#### [jidoujisho](https://github.com/lrorpilla/jidoujisho)
+[**jidoujisho**](https://github.com/lrorpilla/jidoujisho)
 * Android reader and media player, which can also create Anki cards.
-* Note that this app does not use Yomichan, which means that certain fields may not be filled automatically
+* Note that this app does NOT use Yomichan, which means that certain fields may not be filled automatically
 
-#### [mokuro](https://github.com/kha-white/mokuro)
+[**mokuro**](https://github.com/kha-white/mokuro)
 * This is not something that can automatically add images or audio to your cards,
-  BUT it allows you to use popup-dictionaries like Yomichan on manga.
+  BUT it allows you to use popup-dictionaries like Yomichan on manga (an actual game-changer).
 
 
 # Optional Yomichan & Anki Setup
@@ -513,7 +513,6 @@ TheMoeWay documents two setups for getting audio:
 * If you have 3.5gb of free space, you can use
     [locally donwloaded audio files](https://learnjapanese.moe/yomichan/#offline-audio-server).
     This is useful in two ways:
-
     * You are able to get word audio regardless of internet connection.
     * Card creation is significantly faster (for me personally, it reduced card creation time from around 5 seconds to less than half a second.)
 
