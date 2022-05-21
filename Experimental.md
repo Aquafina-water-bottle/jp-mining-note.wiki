@@ -14,15 +14,22 @@ Until I am happy with the possible formats,
 * how to tell the difference between a hybrid card and a vocab card: a yellow underline is present under the word for a hybrid card
 
 ## Hybrid (Vocab) Card
-* functionally the same as the above, but you test different things
+* similar to the above, but you test different things
 * how to test:
-  * guess the reading without hovering over the word
-  * after guessing the reading, hover over the word and test as if it was a TSC
+  * guess the reading (and pitch accent, if available) without clicking the the word
+  * after guessing the reading:
+    * if you already know / can guess the meaning, you don't have to click
+    * otherwise, click the word and test as if it was a TSC
+* the main difference between the fallback card is that if you don't get the reading before revealing
+  the sentence, then you fail the card
 * how to tell the difference between hybrid word and hybrid sentence: the underline will be white instead of yellow
 
 ## Hybrid (Sentence) Card
 * functionally the same as the above, but you test different things
-* how to tell the difference between hybrid vocab and hybrid sentence: after the click, the word in the sentence will NOT be highlighted
+* how to test:
+  * guess the reading (and pitch accent, if available) without clicking the the word
+  * after guessing the reading, click the word and test as if it was a sentence card
+* how to tell the difference between hybrid vocab and hybrid sentence: the underline will be green
 
 
 ## accessing all the valid card types
@@ -82,7 +89,7 @@ disambiguation: (1 star to 5 stars)
 * difficulty: easy difficulty ー hard difficulty
 
 motivation behind the new card types:
-* motivation behind word cards:
+* motivation behind vocab cards:
   * very fast review times
   * great for concrete nouns and words that do not require context to be understood
     (i.e. words like pillar, bell, Hokkaido, etc.)
@@ -113,16 +120,34 @@ motivation behind the new card types:
   * yes, it covers only a very specific use case
   * drawback: greatly increases review time (about the same as a sentence card) and difficulty compared to sentence cards
 
+* motivation behind TSCs:
+  * great when:
+     * you want to test a word, and
+     * the tested word requires context to understand, and
+     * you are already familiar with the reading of the word
+
 * motivation behind fallback cards (compared to word cards):
   * explained in the fallback card post
   * great overall card type for when the tested word does not fall into any of the above categories
   * tl;dr faster reviews with the benefits of sentence cards (context)
   * drawback: slightly increases review time compared to word cards
 
-* motivation behind TSCs:
-  * I don't know good uses for TSCs with the above cards atm
-  * I believe most TSCs can be replaced with fallback cards
-  * depends on individual preference ig? TODO
+
+current flowchart:
+* what do you want to test?
+    * *(sentence)* -> do you think you will create context-based memories for this tested word?
+        * *(yes)* -> **hybrid (sentence) card**
+        * *(no)* -> **regular sentence card**
+    * *(word)* -> is it a concrete noun?
+        * *(yes)* -> **vocab card** or **hybrid (word) card**
+        * *(no)* -> does it require context to understand?
+            * *(yes)* -> do you already know the reading?
+                * *(yes)* -> **TSC**
+                * *(no)* -> **hybrid (word) card**
+            * *(no)* -> do you suspect it will be difficult?
+                * *(yes)* -> **fallback**
+                * *(no)* -> **hybrid (word) card**
+
 
 <!--
 
