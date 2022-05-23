@@ -212,15 +212,13 @@ to the left of the sentence or word.
 
 Here are what the colors represent:
 
-* **Green:** the entire display is tested.
-  For example, if a sentence is displayed and the PA indicator is green,
-  then sentence level pitch accent is tested.
-  If a word is displayed, then the word pitch accent is tested.
-* **Blue:** Only the word is tested within the sentence.
-  To see the word that is tested, there is a button to toggle whether the word is highlighted or not.
-  The word that is highlighted is exactly what is bolded in the `Sentence`
-  (or `AltDisplay` / `AltDisplayPASentenceCard`) field.
-* **Red:** Pitch accent should not be tested in any way.
+* **Green:** The *entire sentence* is tested.
+* **Blue:** Only the *word* is tested.
+  * If the tested content is a sentence, you would not be able to see the word normally.
+    To see the word that is tested, there is a button to toggle whether the word is highlighted or not.
+    The content that is highlighted is exactly what is bolded in the `Sentence`
+    (or `AltDisplay` / `AltDisplayPASentenceCard`) field, which is the added word by default.
+* **Red:** Pitch accent should *not be tested* in any way.
 
 If you ever forget what the colors mean, you can hover your mouse over the circle to
 get a description of what is being tested.
