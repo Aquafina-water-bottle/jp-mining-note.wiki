@@ -152,6 +152,7 @@ To edit the fields that Yomichan will automatically fill out, do the following:
 
 |  Anki Fields               | Yomichan Format                                   |
 |----------------------------|---------------------------------------------------|
+|  Key                       | `{expression}`                                    |
 |  Word                      | `{expression}`                                    |
 |  WordReading               | `{furigana-plain}`                                |
 |  WordPitch                 |                                                   |
@@ -493,6 +494,14 @@ Of course, this list is incomplete, and there could be tools better suited for y
   by following the instructions
   [here](https://rentry.co/mining#sharex).
 * Useful for things that don't have an easy way of getting audio, such as visual novels.
+* I have a slightly different screenshot command, that adds the name of the window as a tag to the card.
+
+<details>
+<summary><i>Click here to see the modified ShareX screenshot arguments</i></summary>
+
+    -NoProfile -Command "$medianame = \"%input\" | Split-Path -leaf; $data = Invoke-RestMethod -Uri http://127.0.0.1:8765 -Method Post -ContentType 'application/json; charset=UTF-8' -Body '{\"action\": \"findNotes\", \"version\": 6, \"params\": {\"query\":\"added:1\"}}'; $sortedlist = $data.result | Sort-Object -Descending {[Long]$_}; $noteid = $sortedlist[0]; Invoke-RestMethod -Uri http://127.0.0.1:8765 -Method Post -ContentType 'application/json; charset=UTF-8' -Body \"{`\"action`\": `\"updateNoteFields`\", `\"version`\": 6, `\"params`\": {`\"note`\":{`\"id`\":$noteid, `\"fields`\":{`\"Picture`\":`\"<img src="$medianame">`\"}}}}\"; if ($medianame -match \"(?<tag>.+)_.*\") { $tag = $matches['tag']; Invoke-RestMethod -Uri http://127.0.0.1:8765 -Method Post -ContentType 'application/json; charset=UTF-8' -Body \"{`\"action`\": `\"addTags`\", `\"version`\": 6, `\"params`\": {`\"notes`\":[$noteid], `\"tags`\":`\"$tag`\"}}\";}
+
+</details>
 
 [**ames**](https://github.com/eshrh/ames)
 * ShareX alternative for Linux. Personally tested.

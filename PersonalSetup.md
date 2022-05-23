@@ -2,6 +2,7 @@
 
 |  Anki Fields               | Yomichan Format                                   |
 |----------------------------|---------------------------------------------------|
+|  Key                       | `{expression}`                                    |
 |  Word                      | `{expression}`                                    |
 |  WordReading               | `{furigana-plain}`                                |
 |  WordPitch                 |                                                   |
@@ -14,7 +15,7 @@
 |  Hint                      |                                                   |
 |  HintNotHidden             |                                                   |
 | *IsSentenceCard            |                                                   |
-| *IsHybridCard              |                                                   |
+| *IsHybridCard              | `1`                                               |
 | *IsFallbackCard            |                                                   |
 | *IsTargetedContextCard     |                                                   |
 | *PASeparateWordCard        |                                                   |
