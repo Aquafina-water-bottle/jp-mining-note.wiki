@@ -15,8 +15,8 @@
 |  Hint                      |                                                   |
 |  HintNotHidden             |                                                   |
 | *IsSentenceCard            |                                                   |
-| *IsHybridCard              | `1`                                               |
-| *IsFallbackCard            |                                                   |
+| *IsClickCard               | `1`                                               |
+| *IsHoverCard               |                                                   |
 | *IsTargetedContextCard     |                                                   |
 | *PASeparateWordCard        |                                                   |
 | *PASeparateSentenceCard    | `1`                                               |
