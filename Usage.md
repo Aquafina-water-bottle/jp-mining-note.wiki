@@ -331,8 +331,6 @@ and fields marked with a `*` are binary fields that can be customized by the use
 |  AltDisplay                | An alternate display for either the word or sentence card. Use this to override what is shown in the front of the card. |
 |  AltDisplayPASentenceCard  | Equivalent to the above, specifically for the Sentence Pitch Accent card (if it exists). |
 |  AdditionalNotes           | A collapsible field to place text that you don't want to show up automatically in the back side of the card. This is to save vertical scrolling space used by the PrimaryDefinition field. I use this to field to write down the context of the scene, miscellaneous grammar notes, etc. |
-|  Hint                      | A collapsible field shown at the front of the card. |
-|  HintNotHidden             | A field shown at the front of the card. This is the equivalent of the `Hint` field above, but it is not enclosed in a collapsable section. In other words, its content is immediately shown. |
 | *IsSentenceCard            | Whether the card tests the entire sentence or word. <br> *Default:* Tests only the word (i.e. the default card is a vocab card). |
 | *IsClickCard               | [EXPERIMENTAL](experimental) (wip) |
 | *IsHoverCard               | EXPERIMENTAL (wip) |
@@ -343,6 +341,8 @@ and fields marked with a `*` are binary fields that can be customized by the use
 | *PADoNotTest               | Sets the PA indicator to not test anything. <br> *Default:* False. (We do indeed test the pitch accent) |
 | *PADoNotShowInfoLegacy     | Completely removes the PA indicator. In other words, pitch accent is completely ignored, and implicitly goes untested. <br> *Default:* False (the PA indicator is always present). |
 | *SeparateClozeDeletionCard | Whether we create another card to test just the hearing of the word. <br> *Default:* No. |
+|  Hint                      | A collapsible field shown at the front of the card. |
+|  HintNotHidden             | A field shown at the front of the card. This is the equivalent of the `Hint` field above, but it is not enclosed in a collapsable section. In other words, its content is immediately shown. |
 | **Picture**                | Extracted / custom photo of the scene |
 | **WordAudio**              | Yomichan generated word audio |
 | **SentenceAudio**          | Extracted sentence audio. Can be blank |

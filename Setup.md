@@ -162,8 +162,6 @@ To edit the fields that Yomichan will automatically fill out, do the following:
 |  AltDisplay                |                                                   |
 |  AltDisplayPASentenceCard  |                                                   |
 |  AdditionalNotes           |                                                   |
-|  Hint                      |                                                   |
-|  HintNotHidden             |                                                   |
 | *IsSentenceCard            |                                                   |
 | *IsClickCard               |                                                   |
 | *IsHoverCard               |                                                   |
@@ -174,6 +172,8 @@ To edit the fields that Yomichan will automatically fill out, do the following:
 | *PADoNotTest               |                                                   |
 | *PADoNotShowInfoLegacy     |                                                   |
 | *SeparateClozeDeletionCard |                                                   |
+|  Hint                      |                                                   |
+|  HintNotHidden             |                                                   |
 |  Picture                   |                                                   |
 |  WordAudio                 | `{audio}`                                         |
 |  SentenceAudio             |                                                   |

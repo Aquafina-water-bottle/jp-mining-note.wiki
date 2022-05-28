@@ -12,8 +12,6 @@
 |  AltDisplay                |                                                   |
 |  AltDisplayPASentenceCard  |                                                   |
 |  AdditionalNotes           |                                                   |
-|  Hint                      |                                                   |
-|  HintNotHidden             |                                                   |
 | *IsSentenceCard            |                                                   |
 | *IsClickCard               | `1`                                               |
 | *IsHoverCard               |                                                   |
@@ -24,6 +22,8 @@
 | *PADoNotTest               |                                                   |
 | *PADoNotShowInfoLegacy     |                                                   |
 | *SeparateClozeDeletionCard |                                                   |
+|  Hint                      |                                                   |
+|  HintNotHidden             |                                                   |
 |  Picture                   |                                                   |
 |  WordAudio                 | `{audio}`                                         |
 |  SentenceAudio             |                                                   |
