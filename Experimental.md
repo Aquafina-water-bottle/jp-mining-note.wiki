@@ -63,15 +63,6 @@ Until I am happy with the possible formats,
 **fields based off of card type:** (using this for now)
 -->
 
-| IsSentenceCard | IsTargetedContextCard | IsClickCard | IsHoverCard | Result (Card Type) |
-|----------------|-----------------------|-------------|-------------|--------------------|
-|                |                       |             |             | Vocab Card         |
-| x              |                       |             |             | Sentence Card      |
-|                | x                     |             |             | TSC                |
-|                |                       | x           |             | Click Vocab        |
-| x              |                       | x           |             | Click Sentence     |
-|                |                       |             | x           | Hover Vocab        |
-| x              |                       |             | x           | Hover Sentence     |
 
 
 order of precedence in code (only useful for the author of the card)
@@ -164,7 +155,7 @@ current flowchart:
                 * *(yes)* -> **TSC**
                 * *(no)* -> **click vocab card**
             * *(no)* -> do you suspect it will be difficult?
-                * *(yes)* -> **fallback**
+                * *(yes)* -> **hover vocab card**
                 * *(no)* -> **click vocab card**
 
 The above flowchart has sections based on perceived difficulty,

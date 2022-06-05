@@ -521,13 +521,22 @@ Of course, this list is incomplete, and there could be tools better suited for y
 ## Audio Sources
 TheMoeWay documents two setups for getting audio:
 * If you have 3.5gb of free space, you can use
-    [locally donwloaded audio files](https://learnjapanese.moe/yomichan/#offline-audio-server).
+    [locally downloaded audio files](https://learnjapanese.moe/yomichan/#offline-audio-server).
     This is useful in two ways:
     * You are able to get word audio regardless of internet connection.
     * Card creation is significantly faster (for me personally, it reduced card creation time from around 5 seconds to less than half a second.)
 
-  Note that if you are using linux,
+  **Note:** that if you are using linux,
   unzip the files with the following command: `unzip -O shift-jis filename.zip`
+
+  **Note:** There is an alternative setup for this with the files as described in The Moe Way discord server
+  [here](https://discord.com/channels/617136488840429598/778430038159655012/982028442600108062).
+  (TODO pastebin mirror)
+  The main difference is that this uses sqlite,
+  so the database is saved on the disk to prevent excessive memory caching
+  (each time anki loads, about 250MB of data has to be loaded into memory for the original plugin to work.)
+  * To use this, replace the python files with the ones linked above.
+  * This requires Anki 2.1.50 or greater.
 
 * [Forvo](https://learnjapanese.moe/yomichan/#bonus-adding-forvo-extra-audio-source)
     as a backup audio source, in case previous sources do not have audio.

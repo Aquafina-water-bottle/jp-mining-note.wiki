@@ -19,68 +19,6 @@ for additional information.
 **PA:** Short for "Pitch Accent".
 
 
-# What on earth am I looking at!? (Feature Summary)
-(WIP)
-
-A lot is displayed by default just on the front side alone,
-so understanding how these are used is essential to properly using the main card type.
-
-
-| [[assets/nisemono_front.png]] |
-|:--:|
-| Example vocab card (front) |
-
-Breaking down the components of the above card:
-* The green circle indicates if and how I should test the pitch accent.
-  This is explained in [a later section](usage#testing-pitch-accent).
-* The audio button plays the entire sentence audio.
-* There is a collapsible field to show the entire sentence, with its furigana readings.
-* The top right contains what is being tested (sentence or vocab card, and what level pitch accent is tested).
-
-How I mark the card as correct is the following:
-**NEITHER** the audio button and show entire sentence field should
-be used to assist in your answer. The reason why I have these in the front is because
-if I have an answer that I'm not confident in, or if this is the first time I see the card,
-I use these fields to test my hearing before I flip the card and see the true answer on the back side.
-
-If that is not useful for you, you are free to ignore or remove those sections entirely
-in your note type.
-
-
-(TODO) show difference in sentence card with the show/hide button
-
-Above is an example of a sentence card, that tests word level pitch accent.
-Apart from the displayed content, the main difference between a sentence and vocab card
-is the `Show` button.
-This button is only showed for this specific type of card
-(sentence card + word level pitch accent),
-and this button is used to reveal the unknown word.
-
-(TODO) when "show" is clicked
-
-How I mark the card as correct is the following:
-After guessing the meaning of the card, if I don't know what the unknown word is,
-I reveal what the hidden word is using the `Show` button.
-Afterwards, I guess the pitch accent of the word.
-
-
-| [[assets/nisemono_back.png]] |
-|:--:|
-| Example vocab card (back) |
-
-
-The backside is mostly self explanatory. We note the following potentially non-obvious features:
-* Images are zoomable by clicking on them, including Yomichan-imported images.
-* Furigana is shown by hovering over the sentence (right above the definitions.)
-* The tested word is automatically highlighted.
-* All bolded entries in the definition are also highlighted, to make the bolded content stand out more.
-    * I personally use this to highlight the specific words or content of the definition that matches the context of the word.
-* Many collapsible sections exist to reduce vertical space usage.
-* The image size is automatically adjusted based off of the length of the definition
-  and the aspect ratio of the image.
-  Ideally, images should a 1:1 aspect ratio or wider, and 16:9 works the best.
-
-
 
 # Card types
 (WIP)
@@ -181,24 +119,6 @@ This will remove the PA indicator at the front of the card,
 and you can now safely ignore this entire section.
 
 
-<!--
-## "I want to make a transition to test pitch accent at some point..."
-**(WIP)**
-This section is a WIP,
-because I'm not 100% sure what the best way to test pitch accent is as of writing this.
-It might change in the future.
-
-My current recommendation is to batch create separate word PA and sentence PA cards
-from your existing cards, and review those in a separate deck
-Afterwards, every new card should test at least word pitch accent,
-and have a separate sentence PA card....
-This is 100% doable with this note type, as long as you have a way to batch edit cards
-(I personally use python scripting for that.)
-
-To understand how to test pitch accent with these cards, see the section below:
--->
-
-
 ## "Of course I want to test pitch accent!"
 Great! There are two main levels of pitch accent that can be tested with this note,
 and that is word level and sentence level pitch accent.
@@ -215,24 +135,33 @@ Here are what the colors represent:
 
 * **Green:** The *entire sentence* is tested.
 * **Blue:** Only the *word* is tested.
-  * If the tested content is a sentence, you would not be able to see the word normally.
-    To see the word that is tested, there is a button to toggle whether the word is highlighted or not.
-    The content that is highlighted is exactly what is bolded in the `Sentence`
-    (or `AltDisplay` / `AltDisplayPASentenceCard`) field, which is the added word by default.
 * **Red:** Pitch accent should *not be tested* in any way.
 
 If you ever forget what the colors mean, you can hover your mouse over the circle to
 get a description of what is being tested.
-Alternatively, you can look at the top right of the screen and look at the value after the `/`.
-
 
 | [[assets/pa_indicator_hover.png]] |
 |:--:|
 | The PA indicator when the cursor hovers over it. |
 
+Alternatively, you can look at the top right of the screen and look at the value after the `/`.
+
+(TODO show the top right screen)
+
+
+Notice that if the tested content is a sentence (card), you would not be able to see the word normally.
+To see the word that is tested, there is a button to toggle whether the word is highlighted or not.
+The content that is highlighted is exactly what is bolded in the `Sentence`
+(or `AltDisplay` / `AltDisplayPASentenceCard`) field, which is the added word by default.
+
+(TODO picture)
+
 
 Finally, here is how to select what pitch accent being tested:
 * By default, the entire display is tested.
+    * For basic vocab and sentence cards, the meaning of "the entire display" is trivial.
+    * Targetted sentence cards, click vocab cards and hover vocab cards will only test the word pitch accent.
+    * Click sentence cards and hover sentence cards will test the entire sentence pitch accent.
 * To test just the word pitch accent, fill the `PATestOnlyWord` field.
 * To create completely separate cards to just test pitch accent on,
   use the fields `PASeparateSentenceCard` and/or `PASeparateWordCard`.
@@ -241,18 +170,17 @@ Finally, here is how to select what pitch accent being tested:
 
 
 #### What Pitch Accent is tested (summary)
-The following shows the logic of how pitch accent is tested:
-(TODO flowchart instead of if statements)
-```
-if (PADoNotShowInfoLegacy):
-    - Pitch accent indicator is COMPLETELY REMOVED.
-else if (PADoNotTest || PASeparateWordCard):
-    - Pitch accent Indicator: Do not test pitch accent
-else if (PATestOnlyWord || PASeparateSentenceCard):
-    - Pitch accent Indicator: Test word level pitch accent
-else:
-    - Pitch accent Indicator: Test sentence level pitch accent (default value)
-```
+The following shows how to fill in the proper fields to test pitch accent:
+
+| Filled fields | PA Indicator | Separated Cards |
+|-|-|-|
+| (None, default) | Green (sentence) or blue (word), depending on the tested content |     |
+| PADoNotShowInfoLegacy | Completely removed |     |
+| PADoNotTest | Red (not tested) |     |
+| PATestOnlyWord | Blue (word) |     |
+| PASeparateWordCard | Red (not tested) | Word |
+| PASeparateSentenceCard | Blue (word) | Sentence |
+| PASeparateWordCard & <br> PASeparateSentenceCard | Red (not tested) | Word & Sentence |
 
 
 #### Modifying Pitch Accent
