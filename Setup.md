@@ -3,6 +3,7 @@ This entire section is dedicated to providing the minimal setup to properly crea
 cards with this note type.
 Note that this setup is primarly PC based,
 and requires **Anki** and **Yomichan** for the main card creation process.
+I recommend using the latest version of Anki if possible.
 
 If you are on PC (Windows, MacOS, Linux, etc.), **the following setup should work**.
 Otherwise, see the following sections to see how the cards should be filled
