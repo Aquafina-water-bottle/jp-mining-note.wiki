@@ -46,7 +46,9 @@ Unfortunately, I can't find another way to selectively suppress audio from playi
 so the bug is here to stay until a better solution is found.
 
 
-# Sentence or Vocab cards?
+# What card type should I use?
+See here (TODO link to card types page)
+<!--
 Surprisingly, there's a lot of debate on this within the community.
 In short,
 [many](http://www.alljapaneseallthetime.com/blog/10000-sentences-why/)
@@ -60,6 +62,7 @@ Hell,
 even use a funny combination of both.
 Instead of giving a direct answer,
 I would advise you to test all of them out to see which works best for you.
+-->
 
 
 <!--

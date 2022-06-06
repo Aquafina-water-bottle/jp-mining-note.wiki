@@ -237,3 +237,15 @@ Fill the `IsTargetedContextCard` field.
 ## Targetted Sentence Card
 
 
+# Conclusion
+This note type has many available ways to test the unknown content.
+On the question of what card type you should use,
+ultimately, I have my own opinions, and
+[many](http://www.alljapaneseallthetime.com/blog/10000-sentences-why/)
+[others](https://refold.la/roadmap/stage-2/a/basic-sentence-mining#Mine-Sentences-Not-Words)
+[have](https://learnjapanese.moe/guide/#mining)
+[their](https://animecards.site/ankicards/#sentence-cards-vs-anime-cards)
+[own](https://tatsumoto.neocities.org/blog/discussing-various-card-templates.html#targeted-sentence-cards-or-mpvacious-cards).
+My personal recommendation is to **try all of them out** and see which works best for you.
+
+

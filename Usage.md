@@ -1,5 +1,6 @@
 
 This entire section is dedicated to testing exactly what you want, through card options and editing.
+NOTE: This is still a WIP section as I figure out how to best present the features of this card.
 
 # Definitions used
 **Binary Field:**
@@ -19,7 +20,10 @@ for additional information.
 **PA:** Short for "Pitch Accent".
 
 
+# Card types
+(WIP - currently a separate page)
 
+<!--
 # Card types
 (WIP)
 
@@ -37,7 +41,6 @@ The entire sentence is shown at the front.
 
 (TODO) separate picture and make them all use the same card
 | [[assets/vocab_vs_sentence_card.png]] |
-|:--:|
 | An example with a vocab card at the top and a sentence card at the bottom. |
 
 ## EXPERIMENTAL card types
@@ -45,6 +48,7 @@ This section and some other sections will be expanded in the future,
 once I am happy with the resulting card types.
 These are currently (bullet point) documented [here](experimental).
 
+-->
 
 # Modifying the Front Side
 The default card type is a vocab card.

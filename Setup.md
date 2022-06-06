@@ -132,6 +132,11 @@ More info can be found in the official Anki Documentation
 [here](https://docs.ankiweb.net/templates/intro.html?highlight=override#the-templates-screen).
 
 
+
+## Transfer existing notes
+(TODO)
+
+
 # Yomichan Setup
 [Yomichan](https://github.com/FooSoft/yomichan)
 is the main program that will create the cards. You can download Yomichan as a Firefox extension
@@ -556,6 +561,10 @@ Browse (top middle)
 →  (choose pitch accent card type)
 →  Options
 →  Deck Override
+
+
+# Updating
+(TODO steps on how to update)
 
 
 # Conclusion
