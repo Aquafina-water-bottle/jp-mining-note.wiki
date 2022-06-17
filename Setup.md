@@ -223,152 +223,174 @@ add the following template code as follows:
 
 1. Copy and paste the code below to the **top** of the default Yomichan template code:
 
-    <details>
-    <summary><i>Click here to show the template code to copy.</i></summary>
+   <details>
+   <summary><i>Click here to show the template code to copy.</i></summary>
 
-        {{~! NOTE: this MUST be put at the very top of the templates section! ~}}
-        {{~! returns "" if the dictionary is not bilingual ~}}
-        {{~! matches most JMdict dictionaries and 新和英 ~}}
-        {{~#set "bilingual-dict-regex"~}}[Jj][Mm][Dd]ict.*|新和英{{~/set~}}
+       {{~! NOTE: this MUST be put at the very top of the templates section! ~}}
+       {{~! returns "" if the dictionary is not bilingual ~}}
+       {{~! matches most JMdict dictionaries and 新和英 ~}}
+       {{~#set "bilingual-dict-regex"~}}[Jj][Mm][Dd]ict.*|新和英{{~/set~}}
 
-    </details>
-    <br>
+   </details>
+   <br>
 
 2. Copy and paste the code below to the **bottom** of the default Yomichan template code:
 
-    <details>
-    <summary><i>Click here to show the template code to copy.</i></summary>
+   <details>
+   <summary><i>Click here to show the template code to copy.</i></summary>
 
-        {{~! NOTE: this should be put at the very bottom of the templates section! ~}}
+       {{~! NOTE: this should be put at the very bottom of the templates section! ~}}
 
-        {{~! first biliingual definition found ~}}
-        {{~#*inline "glossary-bilingual-first"~}}
+       {{~! first biliingual definition found ~}}
+       {{~#*inline "glossary-bilingual-first"~}}
 
-            {{~#scope~}}
+           {{~#scope~}}
 
-                {{~#set "first-dictionary" null}}{{/set~}}
+               {{~#set "first-dictionary" null}}{{/set~}}
 
-                {{~#set "valid-dict-found" false}}{{/set~}}
-                {{~#each definition.definitions~}}
-                    {{~! CONDITION bilingual ~}}
-                    {{~#if (op "!==" (regexMatch (get "bilingual-dict-regex") "g" dictionary) "")~}}
-                        {{~#set "valid-dict-found" true}}{{/set~}}
+               {{~#set "valid-dict-found" false}}{{/set~}}
+               {{~#each definition.definitions~}}
+                   {{~! CONDITION bilingual ~}}
+                   {{~#if (op "!==" (regexMatch (get "bilingual-dict-regex") "g" dictionary) "")~}}
+                       {{~#set "valid-dict-found" true}}{{/set~}}
 
-                        {{~#if (op "===" null (get "first-dictionary"))~}}
-                            {{~#set "first-dictionary" dictionary~}}{{~/set~}}
-                        {{~/if~}}
+                       {{~#if (op "===" null (get "first-dictionary"))~}}
+                           {{~#set "first-dictionary" dictionary~}}{{~/set~}}
+                       {{~/if~}}
 
-                    {{~/if~}}
-                {{~/each~}}
+                   {{~/if~}}
+               {{~/each~}}
 
-                {{~#if (get "valid-dict-found")~}}
-                    <div style="text-align: left;"><ol>
-                    {{~#each definition.definitions~}}
-                        {{~! CONDITION bilingual ~}}
-                        {{~#if (op "!==" (regexMatch (get "bilingual-dict-regex") "g" dictionary) "")~}}
+               {{~#if (get "valid-dict-found")~}}
+                   <div style="text-align: left;"><ol>
+                   {{~#each definition.definitions~}}
+                       {{~! CONDITION bilingual ~}}
+                       {{~#if (op "!==" (regexMatch (get "bilingual-dict-regex") "g" dictionary) "")~}}
 
-                            {{~#if (op "===" dictionary (get "first-dictionary"))~}}
-                                <li>{{~> glossary-single . brief=../brief noDictionaryTag=../noDictionaryTag ~}}</li>
-                            {{~/if~}}
-                        {{~/if~}}
-                    {{~/each~}}
-                    </ol></div>
-                {{~/if~}}
+                           {{~#if (op "===" dictionary (get "first-dictionary"))~}}
+                               <li>{{~> glossary-single . brief=../brief noDictionaryTag=../noDictionaryTag ~}}</li>
+                           {{~/if~}}
+                       {{~/if~}}
+                   {{~/each~}}
+                   </ol></div>
+               {{~/if~}}
 
-            {{~/scope~}}
+           {{~/scope~}}
 
-        {{~/inline~}}
-
-
-
-        {{~! first mononlingual definition ~}}
-        {{~#*inline "glossary-monolingual-first"~}}
-
-            {{~#scope~}}
-
-                {{~#set "first-dictionary" null}}{{/set~}}
-
-                {{~#set "valid-dict-found" false}}{{/set~}}
-                {{~#each definition.definitions~}}
-                    {{~! CONDITION monolingual ~}}
-                    {{~#if (op "===" (regexMatch (get "bilingual-dict-regex") "g" dictionary) "")~}}
-                        {{~#set "valid-dict-found" true}}{{/set~}}
-
-                        {{~#if (op "===" null (get "first-dictionary"))~}}
-                            {{~#set "first-dictionary" dictionary~}}{{~/set~}}
-                        {{~/if~}}
-
-                    {{~/if~}}
-                {{~/each~}}
-
-                {{~#if (get "valid-dict-found")~}}
-                    <div style="text-align: left;"><ol>
-                    {{~#each definition.definitions~}}
-                        {{~! CONDITION monolingual ~}}
-                        {{~#if (op "===" (regexMatch (get "bilingual-dict-regex") "g" dictionary) "")~}}
-
-                            {{~#if (op "===" dictionary (get "first-dictionary"))~}}
-                                <li>{{~> glossary-single . brief=../brief noDictionaryTag=../noDictionaryTag ~}}</li>
-                            {{~/if~}}
-                        {{~/if~}}
-                    {{~/each~}}
-                    </ol></div>
-                {{~/if~}}
-
-            {{~/scope~}}
-
-        {{~/inline~}}
+       {{~/inline~}}
 
 
 
-        {{~! everything BUT the first bilingual and first monolingual definition ~}}
-        {{~#*inline "glossary-extra"~}}
+       {{~! first mononlingual definition ~}}
+       {{~#*inline "glossary-monolingual-first"~}}
 
-            {{~#scope~}}
+           {{~#scope~}}
 
-                {{~#set "first-monolingual-dict" null}}{{/set~}}
-                {{~#set "first-bilingual-dict" null}}{{/set~}}
+               {{~#set "first-dictionary" null}}{{/set~}}
 
-                {{~#set "valid-dict-found" false}}{{/set~}}
-                {{~#each definition.definitions~}}
-                    {{~! CONDITION bilingual ~}}
-                    {{~#if (op "!==" (regexMatch (get "bilingual-dict-regex") "g" dictionary) "")~}}
+               {{~#set "valid-dict-found" false}}{{/set~}}
+               {{~#each definition.definitions~}}
+                   {{~! CONDITION monolingual ~}}
+                   {{~#if (op "===" (regexMatch (get "bilingual-dict-regex") "g" dictionary) "")~}}
+                       {{~#set "valid-dict-found" true}}{{/set~}}
 
-                        {{~#if (op "===" null (get "first-bilingual-dict"))~}}
-                            {{~#set "first-bilingual-dict" dictionary~}}{{~/set~}}
-                        {{~else~}}
-                            {{~#set "valid-dict-found" true}}{{/set~}}
-                        {{~/if~}}
+                       {{~#if (op "===" null (get "first-dictionary"))~}}
+                           {{~#set "first-dictionary" dictionary~}}{{~/set~}}
+                       {{~/if~}}
 
-                    {{~else~}}
+                   {{~/if~}}
+               {{~/each~}}
 
-                        {{~#if (op "===" null (get "first-monolingual-dict"))~}}
-                            {{~#set "first-monolingual-dict" dictionary~}}{{~/set~}}
-                        {{~else~}}
-                            {{~#set "valid-dict-found" true}}{{/set~}}
-                        {{~/if~}}
+               {{~#if (get "valid-dict-found")~}}
+                   <div style="text-align: left;"><ol>
+                   {{~#each definition.definitions~}}
+                       {{~! CONDITION monolingual ~}}
+                       {{~#if (op "===" (regexMatch (get "bilingual-dict-regex") "g" dictionary) "")~}}
 
-                    {{~/if~}}
+                           {{~#if (op "===" dictionary (get "first-dictionary"))~}}
+                               <li>{{~> glossary-single . brief=../brief noDictionaryTag=../noDictionaryTag ~}}</li>
+                           {{~/if~}}
+                       {{~/if~}}
+                   {{~/each~}}
+                   </ol></div>
+               {{~/if~}}
 
-                {{~/each~}}
+           {{~/scope~}}
 
-                {{~#if (get "valid-dict-found")~}}
-                    <div style="text-align: left;"><ol>
-                    {{~#each definition.definitions~}}
-                        {{~! not the first monolingual/bilingual dicts found ~}}
-                        {{~#if (op "&&" (op "!==" dictionary (get "first-bilingual-dict")) (op "!==" dictionary (get "first-monolingual-dict")) )~}}
-                            <li>{{~> glossary-single . brief=../brief noDictionaryTag=../noDictionaryTag ~}}</li>
-                        {{~/if~}}
-                    {{~/each~}}
-                    </ol></div>
-                {{~/if~}}
+       {{~/inline~}}
 
-            {{~/scope~}}
 
-        {{~/inline~}}
 
-    </details>
-    <br>
+       {{~! everything BUT the first bilingual and first monolingual definition ~}}
+       {{~#*inline "glossary-extra"~}}
+
+           {{~#scope~}}
+
+               {{~#set "first-monolingual-dict" null}}{{/set~}}
+               {{~#set "first-bilingual-dict" null}}{{/set~}}
+
+               {{~#set "valid-dict-found" false}}{{/set~}}
+               {{~#each definition.definitions~}}
+                   {{~! CONDITION bilingual ~}}
+                   {{~#if (op "!==" (regexMatch (get "bilingual-dict-regex") "g" dictionary) "")~}}
+
+                       {{~#if (op "===" null (get "first-bilingual-dict"))~}}
+                           {{~#set "first-bilingual-dict" dictionary~}}{{~/set~}}
+                       {{~else~}}
+                           {{~#set "valid-dict-found" true}}{{/set~}}
+                       {{~/if~}}
+
+                   {{~else~}}
+
+                       {{~#if (op "===" null (get "first-monolingual-dict"))~}}
+                           {{~#set "first-monolingual-dict" dictionary~}}{{~/set~}}
+                       {{~else~}}
+                           {{~#set "valid-dict-found" true}}{{/set~}}
+                       {{~/if~}}
+
+                   {{~/if~}}
+
+               {{~/each~}}
+
+               {{~#if (get "valid-dict-found")~}}
+                   <div style="text-align: left;"><ol>
+                   {{~#each definition.definitions~}}
+                       {{~! not the first monolingual/bilingual dicts found ~}}
+                       {{~#if (op "&&" (op "!==" dictionary (get "first-bilingual-dict")) (op "!==" dictionary (get "first-monolingual-dict")) )~}}
+                           <li>{{~> glossary-single . brief=../brief noDictionaryTag=../noDictionaryTag ~}}</li>
+                       {{~/if~}}
+                   {{~/each~}}
+                   </ol></div>
+               {{~/if~}}
+
+           {{~/scope~}}
+
+       {{~/inline~}}
+
+
+       {{#*inline "s"}}{{/inline}}
+
+       {{#*inline "freq-stylized"}}
+           {{~#if (op ">" definition.frequencies.length 0)~}}
+               <div class="frequencies">
+               {{~#each definition.frequencies~}}
+                   <div class="frequencies__group" data-details="{{~dictionary~}}"> {{~s~}}
+                       <div class="frequencies__number"> {{~s~}}
+                           <span class="frequencies__number-inner">{{~frequency~}}</span> {{~s~}}
+                       </div> {{~s~}}
+                       <div class="frequencies__dictionary"> {{~s~}}
+                           <span class="frequencies__dictionary-inner"> {{~s~}}
+                               <span class="frequencies__dictionary-inner2">{{~dictionary~}}</span> {{~s~}}
+                           </span> {{~s~}}
+                       </div> {{~s~}}
+                   </div>
+               {{~/each~}}
+               </div>
+           {{~/if~}}
+       {{/inline}}
+
+   </details>
+   <br>
 
 
 
