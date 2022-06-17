@@ -50,6 +50,7 @@ The important things to change in the config are `generate_on_note_add`, `fields
     {
         "context_menu": {
             "generate_furigana": true,
+            "generate_furigana_no_kanji": true,
             "to_hiragana": true,
             "to_katakana": true
         },
@@ -171,7 +172,7 @@ To edit the fields that Yomichan will automatically fill out, do the following:
 | *IsSentenceCard            |                                                   |
 | *IsClickCard               |                                                   |
 | *IsHoverCard               |                                                   |
-| *IsTargetedContextCard     |                                                   |
+| *ForceHighlightSentence    |                                                   |
 | *PASeparateWordCard        |                                                   |
 | *PASeparateSentenceCard    |                                                   |
 | *PATestOnlyWord            |                                                   |
@@ -536,7 +537,7 @@ TheMoeWay documents two setups for getting audio:
   unzip the files with the following command: `unzip -O shift-jis filename.zip`
 
   **Note:** There is an alternative setup for this with the files as described in The Moe Way discord server
-  [here](https://discord.com/channels/617136488840429598/778430038159655012/982028442600108062).
+  [here](http://discordapp.com/channels/617136488840429598/778430038159655012/984607054616481832).
   (TODO pastebin mirror)
   The main difference is that this uses sqlite,
   so the database is saved on the disk to prevent excessive memory caching

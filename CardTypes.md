@@ -109,6 +109,8 @@ This is also known as the fallback card (TODO).
 **How to create:** <br>
 Fill the `IsHoverCard` field.
 
+**Note:** <br>
+For all forms of hover cards, you can press "shift" to toggle whether the sentence is shown or not.
 
 
 
@@ -150,8 +152,8 @@ Fill the `IsClickCard` field.
 (TODO gif)
 
 This acts similarly to the hover vocab card.
-However, the tested content is the entire sentence,
-so you must hover over the word to test the entire sentence.
+However, the tested content is the display,
+so you must hover over the word to test the entire display.
 
 **Indicator:** Yellow & solid underline under the word.
 
@@ -162,6 +164,8 @@ so you must hover over the word to test the entire sentence.
 
 **How to create:** <br>
 Fill the `IsHoverCard` and `IsSentenceCard` fields.
+If one wants to test a particular section of a sentence,
+bold the desired selection of the sentence and fill in the `ForceSentenceHighlight` field.
 
 
 ## Click Sentence Card
@@ -169,8 +173,8 @@ Fill the `IsHoverCard` and `IsSentenceCard` fields.
 (TODO gif)
 
 This acts similar to the click vocab card.
-However, similarly to the hover sentence card, the tested content is the entire sentence,
-so you must click the word to test the entire sentence.
+However, similarly to the hover sentence card, the tested content is the entire display,
+so you must click the word to test the entire display
 
 **Indicator:** White & solid underline under the word.
 
@@ -183,6 +187,8 @@ so you must click the word to test the entire sentence.
 
 **How to create:** <br>
 Fill the `IsClickCard` and `IsSentenceCard` fields.
+If one wants to test a particular section of a sentence,
+bold the desired selection of the sentence and fill in the `ForceSentenceHighlight` field.
 
 
 
@@ -191,14 +197,22 @@ Fill the `IsClickCard` and `IsSentenceCard` fields.
 
 (TODO picture)
 
+<!--
 A targetted sentence card shows the entire sentence at the front,
 but has the tested word highlighted.
 Only the highlighted word is tested.
+-->
+A targetted sentence card is a special case of the sentence card.
+The sentence is shown at the front, but only the highlighted content (usually just the word)
+is tested.
 
 This was originally defined here (TODO).
 
+Note that this is really just a special case of the normal sentence card,
+where the highlighted content is only the tested word.
+
 **How to create:** <br>
-Fill the `IsTargetedContextCard` field.
+Fill the `IsSentenceCard` and `ForceSentenceHighlight` field.
 
 
 
@@ -208,15 +222,15 @@ Fill the `IsTargetedContextCard` field.
 
 # Card Creation Summary
 
-| IsSentenceCard | IsTargetedContextCard | IsClickCard | IsHoverCard | Result (Card Type) |
-|----------------|-----------------------|-------------|-------------|--------------------|
-|                |                       |             |             | Vocab Card         |
-| x              |                       |             |             | Sentence Card      |
-|                | x                     |             |             | TSC                |
-|                |                       | x           |             | Click Vocab        |
-| x              |                       | x           |             | Click Sentence     |
-|                |                       |             | x           | Hover Vocab        |
-| x              |                       |             | x           | Hover Sentence     |
+| IsSentenceCard | ForceSentenceHighlight | IsClickCard | IsHoverCard | Result (Card Type) |
+|----------------|------------------------|-------------|-------------|--------------------|
+|                |                        |             |             | Vocab Card         |
+| x              |                        |             |             | Sentence Card      |
+| x              | x                      |             |             | TSC                |
+|                |                        | x           |             | Click Vocab        |
+| x              |                        | x           |             | Click Sentence     |
+|                |                        |             | x           | Hover Vocab        |
+| x              |                        |             | x           | Hover Sentence     |
 
 
 # Motivation behind each card type
