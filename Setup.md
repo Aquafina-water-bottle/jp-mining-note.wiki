@@ -129,14 +129,23 @@ Required for Yomichan and most other Anki-related automated tasks to work.
 I use the default config that comes with the plugin.
 
 
+<!--
+idk why this section is here
 
 More info can be found in the official Anki Documentation
 [here](https://docs.ankiweb.net/templates/intro.html?highlight=override#the-templates-screen).
+-->
 
 
+## Installing custom fonts
+(TODO)
 
 ## Transfer existing notes
 (TODO)
+* [sound:silence.wav]
+* mention important reference fields
+* batch editing plugin?
+    * section on batch editing
 
 
 # Yomichan Setup
@@ -440,9 +449,7 @@ To add another dictionary:
   ```
   {{~#set "bilingual-dict-regex"~}}[Jj][Mm][Dd]ict.*|新和英{{~/set~}}
   ```
-
   to:
-
   ```
   {{~#set "bilingual-dict-regex"~}}[Jj][Mm][Dd]ict.*|新和英|Amazing Dictionary{{~/set~}}
   ```
