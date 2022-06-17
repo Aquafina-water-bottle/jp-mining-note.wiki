@@ -430,16 +430,19 @@ The template code **only works** if the bilingual dictionaries you use are eithe
 If you are using other bilingual dictionaries,
 you will have to edit the regex string set at the top of the template code under `bilingual-dict-regex`.
 To add another dictionary:
-* See what the exact tag your dictionary has.
+* Determine the exact tag your dictionary has.
   An easy way to see this is by getting a word that is defined in the dictionary and
   exporting it into Anki.
   Within Anki, the dictionary tag should appear italicized before the definition.
 * Add the dictionary tag to the string, by joining it with the `|` character.
   For example, if your dictionary tag is `Amazing Dictionary`, change the line
+
   ```
   {{~#set "bilingual-dict-regex"~}}[Jj][Mm][Dd]ict.*|新和英{{~/set~}}
   ```
+
   to:
+
   ```
   {{~#set "bilingual-dict-regex"~}}[Jj][Mm][Dd]ict.*|新和英|Amazing Dictionary{{~/set~}}
   ```
