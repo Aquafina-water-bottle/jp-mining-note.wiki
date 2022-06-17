@@ -412,6 +412,7 @@ All other dictionaries found that is not the first bilingual and first monolingu
 This contains the frequency info, and extra css-info required to display the frequency info.
 
 
+<!--
 **NOTE:** The template code works specifically for if the bilingual dictionaries you use are either
 `JMdict (English)` or `新和英` (and must have exactly that tag).
 If you are using other bilingual dictionaries, you will have to edit the template code
@@ -419,13 +420,30 @@ by stringing together `op` statements.
 For example, to add a third monolingual dictionary with the tag of `AmazingDictionary`,
 then you can do so by changing the conditions to the following:
 
-```
-(op "||" (op "===" dictionary "JMdict (English)") (op "===" dictionary "新和英") )
-```
-to
-```
-(op "||" (op "||" (op "===" dictionary "JMdict (English)") (op "===" dictionary "新和英") ) (op "===" dictionary "AmazingDictionary") )
-```
+
+**NOTE:** The template code works specifically for if the bilingual dictionaries you use are either
+-->
+
+#### Only Select Bilingual Dictionaries
+The template code **only works** if the bilingual dictionaries you use are either
+`JMdict` or `新和英`.
+If you are using other bilingual dictionaries,
+you will have to edit the regex string set at the top of the template code under `bilingual-dict-regex`.
+To add another dictionary:
+* See what the exact tag your dictionary has.
+  An easy way to see this is by getting a word that is defined in the dictionary and
+  exporting it into Anki.
+  Within Anki, the dictionary tag should appear italicized before the definition.
+* Add the dictionary tag to the string, by joining it with the `|` character.
+  For example, if your dictionary tag is `Amazing Dictionary`, change the line
+  ```
+  {{~#set "bilingual-dict-regex"~}}[Jj][Mm][Dd]ict.*|新和英{{~/set~}}
+  ```
+  to:
+  ```
+  {{~#set "bilingual-dict-regex"~}}[Jj][Mm][Dd]ict.*|新和英|Amazing Dictionary{{~/set~}}
+  ```
+
 
 #### Customizing Frequency List Entries
 You may have noticed that in the sample screenshots (TODO),
