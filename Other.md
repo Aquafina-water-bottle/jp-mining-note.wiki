@@ -14,6 +14,8 @@ TODO
     * My note type is a heavily modified (to the point of being completely rewritten)
       version of this.
 * [More example note types](https://github.com/Ajatt-Tools/AnkiNoteTypes)
+* [Eminent note type](https://cademcniven.com/projects/notetype2/)
+    * Has some interesting ways to display pitch accent and show kanji info
 * [Xelieu's mining guide](https://rentry.co/lazyXel) (Windows, Android)
     * Document contains a custom anki note type
 * [stegatxins0's mining guide](https://rentry.co/mining) (Windows, Kindle)
