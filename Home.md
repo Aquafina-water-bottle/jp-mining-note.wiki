@@ -9,7 +9,7 @@ My hope was to change that, and create a note type that:
 
 This note type is the culmination of many hours of work, experimentation,
 and ideas from many people.
-I hope this note type will be as useful to you as it is for myself.
+I hope this note type will be as useful to you as it is for me.
 
 # Getting Started
 See [setup](setup) to see how to download and create cards with this note type.
