@@ -36,6 +36,89 @@ plugins:
 
 ## Yomichan
 - import settings from an existing computer / backup drive
+- [TMW dicts](https://learnjapanese.link/dictionaries)
+- Yomichan settings →  "Popup Appearance":
+  - "Compact glossaries": on
+  - "Compact tags": off,
+
+
+#### custom css (monolingual, popup css):
+
+```
+li.definition-item[data-dictionary='JMdict (English)'] .gloss-list {
+  opacity: 0;
+}
+li.definition-item[data-dictionary='JMdict (English)']:hover .gloss-list {
+  opacity: 1;
+}
+
+li.definition-item[data-dictionary='新和英'] .gloss-list {
+  opacity: 0;
+}
+li.definition-item[data-dictionary='新和英']:hover .gloss-list {
+  opacity: 1;
+}
+
+
+li.definition-item[data-dictionary='NHK日本語発音アクセント新辞典'] {
+  display: none;
+}
+
+
+li.pronunciation-group[data-dictionary='アクセント辞典'] {
+  display: none;
+}
+li.pronunciation-group[data-dictionary='Kanjium'] {
+  display: none;
+}
+
+
+button[title^="Add reading"] {
+  display:none;
+}
+```
+
+
+#### custom css (bilingual, popup css):
+```
+li.definition-item[data-dictionary='旺文社国語辞典 第十一版'] {
+  display: none;
+}
+li.definition-item[data-dictionary='明鏡国語辞典'] {
+  display: none;
+}
+li.definition-item[data-dictionary='ハイブリッド新辞林'] {
+  display: none;
+}
+li.definition-item[data-dictionary='新明解国語辞典 第五版'] {
+  display: none;
+}
+li.definition-item[data-dictionary='デジタル大辞泉'] {
+  display: none;
+}
+li.definition-item[data-dictionary='漢字源'] {
+  display: none;
+}
+li.definition-item[data-dictionary='実用日本語表現辞典'] {
+  display: none;
+}
+
+li.definition-item[data-dictionary='NHK日本語発音アクセント新辞典'] {
+  display: none;
+}
+
+
+li.pronunciation-group[data-dictionary='アクセント辞典'] {
+  display: none;
+}
+li.pronunciation-group[data-dictionary='Kanjium'] {
+  display: none;
+}
+
+button[title^="Add reading"] {
+  display:none;
+}
+```
 
 
 

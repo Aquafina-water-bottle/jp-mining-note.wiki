@@ -2,12 +2,84 @@
 ### [Setup](setup)
 * [Anki](setup#anki-setup)
 * [Yomichan](setup#yomichan-setup)
+    * [Templates Info & Troubleshooting](yomichantemplates)
 * [Card Creation](setup#creating-the-cards)
 * [Pictures and Audio](setup#automating-pictures-and-sentence-audio)
 
 
+<!--
+
+Usage:
+* Definitions
+
+* Card Types
+    - summarize vocab / sentence cards
+    - link to new page
+
+* User Interface Summary
+    - user interface for: vocab / sentence card with no PA info shown
+    - diagram:
+        - info circle
+        - frequency list
+        - version
+        - tested content (sentence should be quoted 「」)
+            - link to options
+        - front side separator by a line
+        - word / sentence audio
+        - collapsable fields
+    - info circle (hover)
+    - info circle (error picture, say, if options not found)
+    - zoomable picture (gif)
+    - hoverable furigana (gif)
+    - collapsable fields (gif)
+    - keybinds (gif)
+
+* User Interface Summary (Android)
+    - TODO
+    - line breaks removed by default on altdisplay
+    - position of picture, frequency lists, etc.
+
+* Modifying the Front Side
+    - prerequisite information: formatting of disply sentence
+        - link to options
+    - alt display
+        - as alternative to override everything above at will
+        - note that for hybrid cards: alt-display affects the sentence only
+            - modify `Word` field if necessary
+    - furigana alt display
+    - hints
+    - hintnothidden
+
+* Modifying the back side
+    - primary definition:
+        - bold for highlighting
+        - furigana enabled
+    - bold pitch accent to make smaller (lol)
+    - additional notes
+
+* Modifying other aspects of the card
+    - key field
+    - comment
+
+* Testing Pitch Accent
+    - additions to user interface
+        - PA indicator & levels of pitch accent
+        - play button / show full sentence
+        - full sentence
+        - quotes can be colored (default to true on android)
+    - separate cards
+
+* options
+    - keybinds
+    - sentence
+    - quotes
+
+
+* Cloze Deletion Cards
+
+-->
+
 ### [Usage](usage)
-* [Feature Summary](usage#what-on-earth-am-i-looking-at-feature-summary)
 * [Front Side Modification](usage#modifying-the-front-side)
 * [Back Side Modification](usage#modifying-the-back-side)
 * [Testing Pitch Accent](usage#testing-pitch-accent)

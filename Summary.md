@@ -1,13 +1,4 @@
-
-# Motivation
-In short, I could not find a note type that I liked the appearance of,
-and very few note types had much functionality to change what is being tested.
-This note type has the unique capability of having many ways of testing
-exactly what you want to test on the front display, which has personally helped
-me decrease review times while simultaneously increasing retention.
-
-This note type is the culmination of many hours of work, experimentation,
-and a bunch of ideas from various people to create a very powerful and flexible note type.
+TODO remove this section, or at least move to home
 
 
 # Card Types Summary

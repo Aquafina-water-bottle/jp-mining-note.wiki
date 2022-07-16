@@ -81,3 +81,10 @@ TODO
 -->
 
 
+# How do I use this note type as an Anime Card?
+Anime Cards, as defined [here](https://animecards.site/ankicards/#anime-cardsword-context-cards),
+are simply regular vocab cards with a non-collapsable hint field.
+To use this as an Anime Card, follow the steps to make a vocab card ([here](cardtypes#vocab-card)),
+and use the `HintNotHidden` field for your hint.
+
+
