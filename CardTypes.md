@@ -32,6 +32,8 @@ that this note has to offer.
 
 
 ## Common Features
+TODO REMOVE THIS SECTION
+
 Before going into the specific card types,
 this section will apply to all card types, and explain the features and reasoning behind them.
 

@@ -2,9 +2,35 @@
 ### [Setup](setup)
 * [Anki](setup#anki-setup)
 * [Yomichan](setup#yomichan-setup)
-    * [Templates Info & Troubleshooting](yomichantemplates)
+    * [Templates Info & Customization](yomichantemplates)
 * [Card Creation](setup#creating-the-cards)
 * [Pictures and Audio](setup#automating-pictures-and-sentence-audio)
+
+
+<!--
+
+Card Types:
+- assumption: pitch accent turned off
+    - all details will be covered in pitch accent section if necessary
+
+* vocab card
+* sentence card
+* hybrid card
+    * hover vocab card
+    * click vocab card
+    * hover sentence card
+    * click sentence card
+* targetted sentence card
+    - TSC + hybrid cards
+* summary
+
+* motivation for each card type
+
+* conclusion
+
+-->
+
+### [Card Types](cardtypes)
 
 
 <!--
@@ -88,6 +114,6 @@ Usage:
 * [Reference](usage#anki-field-reference)
 
 
-### [FAQ](faq) (TODO)
+### [FAQ (Troubleshooting)](faq) (TODO)
 
 ### [Other](other) (TODO)
