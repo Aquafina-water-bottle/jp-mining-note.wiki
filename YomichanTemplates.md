@@ -92,6 +92,9 @@ TODO include points:
 
 
 # Using a bilingual dictionary first
+
+TODO outdated
+
 By default, the primary definition chooses the first monolingual dictionary.
 If you want to use the bilingual dictionary first, navigate to the
 options at the top of the templates page.

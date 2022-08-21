@@ -62,6 +62,7 @@ pa:
 
 ```
 
+
 {{~! NOTE: this MUST be put at the very top of the templates section! ~}}
 
 {{~! REGEX ~}}
@@ -255,6 +256,44 @@ li.definition-item[data-dictionary='新和英'] {
 
 
 
+
+| Anki Fields | Yomichan Format |
+|-------------|-----------------|
+| Key | `{expression}` |
+| Word | `{expression}` |
+| WordReading | `{furigana-plain}` |
+| WordPitch |  |
+| PrimaryDefinition | `{jpmn-primary-definition}` |
+| Sentence | `{cloze-prefix}<b>{cloze-body}</b>{cloze-suffix}` |
+| SentenceReading |  |
+| AltDisplay |  |
+| AltDisplayPASentenceCard |  |
+| AdditionalNotes |  |
+| IsSentenceCard |  |
+| IsClickCard | `1` |
+| IsHoverCard |  |
+| IsTargetedSentenceCard |  |
+| PAShowInfo | `1` |
+| PASeparateWordCard |  |
+| PASeparateSentenceCard |  |
+| PATestOnlyWord | `1` |
+| PADoNotTest |  |
+| SeparateClozeDeletionCard |  |
+| Hint |  |
+| HintNotHidden |  |
+| Picture |  |
+| WordAudio | `{audio}` |
+| SentenceAudio |  |
+| PAGraphs | `{jpmn-pitch-accent-graphs}` |
+| PASilence | `[sound:silence.wav]` |
+| FrequenciesStylized | `{jpmn-frequencies}` |
+| SecondaryDefinition | `{jpmn-secondary-definition}` |
+| ExtraDefinitions | `{jpmn-extra-definitions}` |
+| UtilityDictionaries | `{jpmn-utility-dictionaries}` |
+| Comment |  |
+
+
+
 |  Anki Fields               | Yomichan Format                                   |
 |----------------------------|---------------------------------------------------|
 |  Key                       | `{expression}`                                    |
@@ -289,4 +328,3 @@ li.definition-item[data-dictionary='新和英'] {
 |  SecondaryDefinition       | `{jpmn-secondary-definition}`                     |
 |  ExtraDefinitions          | `{jpmn-extra-definitions}`                        |
 |  Comment                   |                                                   |
-

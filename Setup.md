@@ -177,16 +177,16 @@ To edit the fields that Yomichan will automatically fill out, do the following:
 | AltDisplay |  |
 | AltDisplayPASentenceCard |  |
 | AdditionalNotes |  |
-| IsSentenceCard |  |
-| IsClickCard |  |
-| IsHoverCard |  |
-| IsTargetedSentenceCard |  |
-| PAShowInfo |  |
-| PASeparateWordCard |  |
-| PASeparateSentenceCard |  |
-| PATestOnlyWord |  |
-| PADoNotTest |  |
-| SeparateClozeDeletionCard |  |
+| *IsSentenceCard |  |
+| *IsClickCard |  |
+| *IsHoverCard |  |
+| *IsTargetedSentenceCard |  |
+| *PAShowInfo |  |
+| *PASeparateWordCard |  |
+| *PASeparateSentenceCard |  |
+| *PATestOnlyWord |  |
+| *PADoNotTest |  |
+| *SeparateClozeDeletionCard |  |
 | Hint |  |
 | HintNotHidden |  |
 | Picture |  |
@@ -616,16 +616,29 @@ add the following template code as follows:
    <br>
 
 
+<!--
+TODO test what happens with biliingual defs
+
 By default, this will grab the monolingual definition in the primary definition field,
 bilingual definitions in the secondary definition field, and monolingual definitions
 in the extra definitions field.
+-->
 
-Various customizations can be easily done, such as:
-- Using the bilingual definition first in the primary definition field,
-  instead of the monolingual definition
+If you want to grab the monolingual definition first, change
+```
+{{~#set "opt-first-definition-type" "bilingual"}}{{/set~}}
+```
+to
+```
+{{~#set "opt-first-definition-type" "monolingual"}}{{/set~}}
+```
+
+
+Various other customizations can be easily done, such as:
 - Various styling to the frequency list and pitch accent graph entries
+- Specifying exactly which dictionaries are monolingual and bilingual
 
-For more information on the templates used here, including customization and troubleshooting,
+For more information on the templates used here, including **customization and troubleshooting**,
 see the templates section [here](yomichantemplates).
 
 

@@ -56,7 +56,7 @@ def main():
     generator = Generator()
 
     # TODO change to automated with _
-    files = ["_Importing.md", "_Setup.md"]
+    files = ["_Importing.md", "_Setup.md", "_PersonalSetup.md"]
 
     for file in files:
         input_file = file
