@@ -165,6 +165,9 @@ To edit the fields that Yomichan will automatically fill out, do the following:
 * Set "Model" as `JP Mining Note`
 * Copy and paste the following values into the fields:
 
+
+|  Anki Fields               | Yomichan Format                                   |
+|----------------------------|---------------------------------------------------|
 | Key | `{expression}` |
 | Word | `{expression}` |
 | WordReading | `{furigana-plain}` |
