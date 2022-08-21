@@ -181,3 +181,11 @@ tags
 
 notes.txt
 temp.txt
+
+.python-version
+lib/
+lib64
+include/
+lib/
+bin/
+pyvenv.cfg

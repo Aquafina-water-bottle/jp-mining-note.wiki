@@ -1,6 +1,7 @@
 
 ### [Setup](setup)
 * [Anki](setup#anki-setup)
+    * [Importing Old Cards](importing)
 * [Yomichan](setup#yomichan-setup)
     * [Templates Info & Customization](yomichantemplates)
 * [Card Creation](setup#creating-the-cards)

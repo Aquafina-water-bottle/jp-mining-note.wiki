@@ -42,9 +42,78 @@ plugins:
   - "Compact tags": off,
 
 
-#### custom css (monolingual, popup css):
+
+monolingual:
+- hold shift: bilingual (at any level)
+- mouseover: monolingual
+
+monolingual shift:
+- hold shift:
+    - access monolingual at first level
+    - bilingual at all other levels
+- mouseover to access monolingual at other levels
+
+bilingual:
+- mouseover: bilingual
+
+pa:
+- hold shift: pitch accent and utilities
+
 
 ```
+
+{{~! NOTE: this MUST be put at the very top of the templates section! ~}}
+
+{{~! REGEX ~}}
+{{~! matches most JMdict dictionaries and 新和英 ~}}
+{{~#set "bilingual-dict-regex"~}} ^(([Jj][Mm][Dd]ict)(?! Surface Forms)(.*)|新和英.*|日本語文法辞典.*)(\[object Object\])?$ {{~/set~}}
+{{~#set "utility-dict-regex"~}} ^(NHK.*|シン・漢字遣い参考|JMDict Surface Forms)(\[object Object\])?$ {{~/set~}}
+{{~#set "ignored-dict-regex"~}} ^(新和英.*)(\[object Object\])?$ {{~/set~}}
+
+{{~! OPTIONS ~}}
+{{~! valid values: "bilingual", "monolingual" ~}}
+{{~#set "first-definition-type" "monolingual"}}{{/set~}}
+
+
+```
+
+
+#### monolingual profile
+
+- scale: 110%
+- condition: modifier keys are shift
+
+```
+/* global */
+button[title^="Add reading"] {
+  display:none;
+}
+[data-sc-ortho="table"] td {
+  text-align: center;
+}
+.headword-term ruby rt {
+  user-select: none
+}
+
+
+/* only shows the first 2 pitch dictionaries */
+li.pronunciation-group:nth-child(n+3) {
+  display: none;
+}
+/* makes 大辞泉 and NHK have white text, and all other pitch dictionaries have grey text */
+.tag[data-category="pronunciation-dictionary"] {
+  --tag-text-color: #c8bfdb;
+}
+.tag[data-details="大辞泉"], .tag[data-details="NHK"] {
+  --tag-text-color: #FFFFFF;
+}
+
+
+li.definition-item[data-dictionary='NHK日本語発音アクセント新辞典'] {
+  display: none;
+}
+
+
 li.definition-item[data-dictionary='JMdict (English)'] .gloss-list {
   opacity: 0;
 }
@@ -60,31 +129,43 @@ li.definition-item[data-dictionary='新和英']:hover .gloss-list {
 }
 
 
-li.definition-item[data-dictionary='NHK日本語発音アクセント新辞典'] {
-  display: none;
+li.definition-item[data-dictionary='日本語文法辞典(全集)'] .gloss-list {
+  opacity: 0;
+}
+li.definition-item[data-dictionary='日本語文法辞典(全集)']:hover .gloss-list {
+  opacity: 1;
 }
 
 
-li.pronunciation-group[data-dictionary='アクセント辞典'] {
-  display: none;
-}
-li.pronunciation-group[data-dictionary='Kanjium'] {
-  display: none;
-}
+```
 
 
+#### bilingual profile
+
+- scale: 100%
+- NHK日本語発音アクセント新辞典 and シン・漢字遣い参考 should have lower priority compared to bilingual dicts
+- condition: modifier keys are ctrl
+
+```
+/* global */
 button[title^="Add reading"] {
   display:none;
 }
-```
+[data-sc-ortho="table"] td {
+  text-align: center;
+}
+.headword-term ruby rt {
+  user-select: none
+}
 
 
-#### custom css (bilingual, popup css):
-```
 li.definition-item[data-dictionary='旺文社国語辞典 第十一版'] {
   display: none;
 }
 li.definition-item[data-dictionary='明鏡国語辞典'] {
+  display: none;
+}
+li.definition-item[data-dictionary='明鏡国語辞典 第二版'] {
   display: none;
 }
 li.definition-item[data-dictionary='ハイブリッド新辞林'] {
@@ -102,23 +183,75 @@ li.definition-item[data-dictionary='漢字源'] {
 li.definition-item[data-dictionary='実用日本語表現辞典'] {
   display: none;
 }
-
-li.definition-item[data-dictionary='NHK日本語発音アクセント新辞典'] {
+li.definition-item[data-dictionary='毎日のんびり日本語教師'] {
   display: none;
 }
 
 
-li.pronunciation-group[data-dictionary='アクセント辞典'] {
+/* only shows the first 2 pitch dictionaries */
+li.pronunciation-group:nth-child(n+3) {
   display: none;
 }
-li.pronunciation-group[data-dictionary='Kanjium'] {
-  display: none;
+/* makes 大辞泉 and NHK have white text, and all other pitch dictionaries have grey text */
+.tag[data-category="pronunciation-dictionary"] {
+  --tag-text-color: #c8bfdb;
 }
+.tag[data-details="大辞泉"], .tag[data-details="NHK"] {
+  --tag-text-color: #FFFFFF;
+}
+```
 
+#### PA and grammar profile
+
+- scale: 100%
+
+```
+/* global */
 button[title^="Add reading"] {
   display:none;
 }
+[data-sc-ortho="table"] td {
+  text-align: center;
+}
+.headword-term ruby rt {
+  user-select: none
+}
+
+
+li.definition-item[data-dictionary='旺文社国語辞典 第十一版'] {
+  display: none;
+}
+li.definition-item[data-dictionary='明鏡国語辞典'] {
+  display: none;
+}
+li.definition-item[data-dictionary='明鏡国語辞典 第二版'] {
+  display: none;
+}
+li.definition-item[data-dictionary='ハイブリッド新辞林'] {
+  display: none;
+}
+li.definition-item[data-dictionary='新明解国語辞典 第五版'] {
+  display: none;
+}
+li.definition-item[data-dictionary='デジタル大辞泉'] {
+  display: none;
+}
+li.definition-item[data-dictionary='漢字源'] {
+  display: none;
+}
+li.definition-item[data-dictionary='実用日本語表現辞典'] {
+  display: none;
+}
+li.definition-item[data-dictionary='JMdict (English)'] {
+  display: none;
+}
+li.definition-item[data-dictionary='新和英'] {
+  display: none;
+}
+
+
 ```
+
 
 
 
@@ -128,7 +261,7 @@ button[title^="Add reading"] {
 |  Word                      | `{expression}`                                    |
 |  WordReading               | `{furigana-plain}`                                |
 |  WordPitch                 |                                                   |
-|  PrimaryDefinition         | `{glossary-monolingual-first}`                    |
+|  PrimaryDefinition         | `{jpmn-primary-definition}`                       |
 |  Sentence                  | `{cloze-prefix}<b>{cloze-body}</b>{cloze-suffix}` |
 |  SentenceReading           |                                                   |
 |  AltDisplay                |                                                   |
@@ -140,20 +273,20 @@ button[title^="Add reading"] {
 | *ForceHighlightSentence    |                                                   |
 | *PASeparateWordCard        |                                                   |
 | *PASeparateSentenceCard    | `1`                                               |
+| *PAShowInfo                | `1`                                               |
 | *PATestOnlyWord            |                                                   |
 | *PADoNotTest               |                                                   |
-| *PADoNotShowInfoLegacy     |                                                   |
 | *SeparateClozeDeletionCard |                                                   |
 |  Hint                      |                                                   |
 |  HintNotHidden             |                                                   |
 |  Picture                   |                                                   |
 |  WordAudio                 | `{audio}`                                         |
 |  SentenceAudio             |                                                   |
-|  Graph                     | `{pitch-accent-graphs}`                           |
-|  Position                  | `{pitch-accent-positions}`                        |
+|  PAGraphs                  | `{jpmn-pitch-accent-graphs}`                      |
+|  PADictionaries            | `{jpmn-pitch-accent-dicts}`                       |
 |  PASilence                 | `[sound:silence.wav]`                             |
-|  FrequenciesStylized       | `{freq-stylized}`                                 |
-|  SecondaryDefinition       | `{glossary-bilingual-first}`                      |
-|  ExtraDefinitions          | `{glossary-extra}`                                |
+|  FrequenciesStylized       | `{jpmn-frequencies}`                              |
+|  SecondaryDefinition       | `{jpmn-secondary-definition}`                     |
+|  ExtraDefinitions          | `{jpmn-extra-definitions}`                        |
 |  Comment                   |                                                   |
 

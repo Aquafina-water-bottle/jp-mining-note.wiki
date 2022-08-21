@@ -62,6 +62,34 @@ then you can do so by changing the conditions to the following:
 **NOTE:** The template code works specifically for if the bilingual dictionaries you use are either
 -->
 
+<!--
+
+TODO include points:
+- monolingual:
+    - primary: 1st mono
+    - secondary: all bilingual (ignore if not first option)
+    - extra: all other monolingual definitions
+
+- bilingual:
+    - primary: 1st bilingual
+    - secondary: all other bilingual definitions
+    - extra: all monolingual definitions
+
+- note that the above setting makes it difficult to switch between immediately
+    - however, only other solution I can think of is using the following fields:
+        - first bilingual
+        - other bilingual
+        - first monolingual
+        - other bilingual
+        - notes
+    - messy, and seperate notes field is not as fun to work with
+        - rather just have everything in one field for simplicity
+    - if you want to switch, just switch in yomichan templates settings
+    - also if you want to test old cards in monolingual:
+        - make new cards since it's testing slightly different things
+
+-->
+
 
 # Using a bilingual dictionary first
 By default, the primary definition chooses the first monolingual dictionary.

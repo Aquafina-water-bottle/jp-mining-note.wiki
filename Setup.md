@@ -184,9 +184,9 @@ To edit the fields that Yomichan will automatically fill out, do the following:
 | *ForceHighlightSentence    |                                                   |
 | *PASeparateWordCard        |                                                   |
 | *PASeparateSentenceCard    |                                                   |
+| *PAShowInfo                |                                                   |
 | *PATestOnlyWord            |                                                   |
 | *PADoNotTest               |                                                   |
-| *PADoNotShowInfo           | 1                                                 |
 | *SeparateClozeDeletionCard |                                                   |
 |  Hint                      |                                                   |
 |  HintNotHidden             |                                                   |
@@ -425,6 +425,17 @@ add the following template code as follows:
                             {{~#each pitches~}}
                                 <li>
                                     {{~> pitch-accent-item-disambiguation~}}
+
+                                    {{~#scope~}}
+                                        {{~#set "any" false}}{{/set~}}
+                                        {{~#each tags~}}
+                                            {{~#if (get "any")}}, {{else}}({{/if~}}
+                                            {{name}}
+                                            {{~#set "any" true}}{{/set~}}
+                                        {{~/each~}}
+                                        {{~#if (get "any")}}) {{/if~}}
+                                    {{~/scope~}}
+
                                     {{~> pitch-accent-item format="graph"~}}
                                 </li>
                             {{~/each~}}
