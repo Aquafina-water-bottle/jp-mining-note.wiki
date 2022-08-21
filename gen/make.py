@@ -1,5 +1,8 @@
 
+import os
+
 from jinja2 import Environment, FileSystemLoader, select_autoescape, StrictUndefined
+
 from fields import FIELDS
 
 
@@ -9,7 +12,7 @@ class Generator:
     """
 
     def __init__(
-        self, jinja_root_folder: str
+        self, jinja_root_folder: str = ""
     ):
         self.jinja_root_folder = jinja_root_folder
         self.env = Environment(
@@ -19,13 +22,16 @@ class Generator:
             # lstrip_blocks = True,
         )
 
-    def get_render_data(self, config):
-        """
-        gets rendering variables from config
-        """
+        with open(os.path.join("..", "..", "jp-mining-note", "yomichan_templates", "top.txt")) as f:
+            top = f.read()
+
+        with open(os.path.join("..", "..", "jp-mining-note", "yomichan_templates", "bottom.txt")) as f:
+            bottom = f.read()
 
         self.data = {
             "FIELDS": FIELDS,
+            "TOP_YOMICHAN": top,
+            "BOTTOM_YOMICHAN": bottom,
         }
 
     def generate(
@@ -43,4 +49,23 @@ class Generator:
 
         with open(output_file, "w") as file:
             file.write(result)
+
+
+
+def main():
+    generator = Generator()
+
+    # TODO change to automated with _
+    files = ["_Importing.md", "_Setup.md"]
+
+    for file in files:
+        input_file = file
+        output_file = os.path.join("..", file[1:])
+
+        generator.generate(input_file, output_file)
+
+
+
+if __name__ == "__main__":
+    main()
 

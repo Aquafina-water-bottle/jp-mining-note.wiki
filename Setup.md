@@ -165,41 +165,40 @@ To edit the fields that Yomichan will automatically fill out, do the following:
 * Set "Model" as `JP Mining Note`
 * Copy and paste the following values into the fields:
 
+| Key | `{expression}` |
+| Word | `{expression}` |
+| WordReading | `{furigana-plain}` |
+| WordPitch |  |
+| PrimaryDefinition | `{jpmn-primary-definition}` |
+| Sentence | `{cloze-prefix}<b>{cloze-body}</b>{cloze-suffix}` |
+| SentenceReading |  |
+| AltDisplay |  |
+| AltDisplayPASentenceCard |  |
+| AdditionalNotes |  |
+| IsSentenceCard |  |
+| IsClickCard |  |
+| IsHoverCard |  |
+| IsTargetedSentenceCard |  |
+| PAShowInfo |  |
+| PASeparateWordCard |  |
+| PASeparateSentenceCard |  |
+| PATestOnlyWord |  |
+| PADoNotTest |  |
+| SeparateClozeDeletionCard |  |
+| Hint |  |
+| HintNotHidden |  |
+| Picture |  |
+| WordAudio | `{audio}` |
+| SentenceAudio |  |
+| PAGraphs | `{jpmn-pitch-accent-graphs}` |
+| PASilence | `[sound:silence.wav]` |
+| FrequenciesStylized | `{jpmn-frequencies}` |
+| SecondaryDefinition | `{jpmn-secondary-definition}` |
+| ExtraDefinitions | `{jpmn-extra-definitions}` |
+| UtilityDictionaries | `{jpmn-utility-dictionaries}` |
+| Comment |  |
 
-|  Anki Fields               | Yomichan Format                                   |
-|----------------------------|---------------------------------------------------|
-|  Key                       | `{expression}`                                    |
-|  Word                      | `{expression}`                                    |
-|  WordReading               | `{furigana-plain}`                                |
-|  WordPitch                 |                                                   |
-|  PrimaryDefinition         | `{jpmn-primary-definition}`                       |
-|  Sentence                  | `{cloze-prefix}<b>{cloze-body}</b>{cloze-suffix}` |
-|  SentenceReading           |                                                   |
-|  AltDisplay                |                                                   |
-|  AltDisplayPASentenceCard  |                                                   |
-|  AdditionalNotes           |                                                   |
-| *IsSentenceCard            |                                                   |
-| *IsClickCard               |                                                   |
-| *IsHoverCard               |                                                   |
-| *ForceHighlightSentence    |                                                   |
-| *PASeparateWordCard        |                                                   |
-| *PASeparateSentenceCard    |                                                   |
-| *PAShowInfo                |                                                   |
-| *PATestOnlyWord            |                                                   |
-| *PADoNotTest               |                                                   |
-| *SeparateClozeDeletionCard |                                                   |
-|  Hint                      |                                                   |
-|  HintNotHidden             |                                                   |
-|  Picture                   |                                                   |
-|  WordAudio                 | `{audio}`                                         |
-|  SentenceAudio             |                                                   |
-|  PAGraphs                  | `{jpmn-pitch-accent-graphs}`                      |
-|  PADictionaries            | `{jpmn-pitch-accent-dicts}`                       |
-|  PASilence                 | `[sound:silence.wav]`                             |
-|  FrequenciesStylized       | `{jpmn-frequencies}`                              |
-|  SecondaryDefinition       | `{jpmn-secondary-definition}`                     |
-|  ExtraDefinitions          | `{jpmn-extra-definitions}`                        |
-|  Comment                   |                                                   |
+
 
 The above fields will create, by default:
 * A vocab card that does not test pitch accent
@@ -236,21 +235,22 @@ add the following template code as follows:
    <details>
    <summary><i>Click here to show the template code to copy.</i></summary>
 
-        {{~! NOTE: this MUST be put at the very top of the templates section! ~}}
 
-        {{~! REGEX ~}}
-        {{~! matches most JMdict dictionaries and 新和英 ~}}
-        {{~#set "bilingual-dict-regex"~}} ^([Jj][Mm][Dd]ict.*|新和英)(\[object Object\])?$ {{~/set~}}
-        {{~#set "pitch-accent-dict-regex"~}} ^(NHK.*)(\[object Object\])?$ {{~/set~}}
+       {{~! NOTE: this MUST be put at the very top of the templates section! ~}}
 
-        {{~! OPTIONS ~}}
-        {{~#set "opt-first-dictionary-type" "monolingual"}}{{/set~}}
-        {{~#set "opt-second-dictionary-type" "bilingual"}}{{/set~}}
-        {{~#set "opt-second-def-only-use-first-dict" false}}{{/set~}}
+       {{~! REGEX ~}}
+       {{~! matches most JMdict dictionaries and 新和英 ~}}
+       {{~#set "bilingual-dict-regex"~}} ^(([Jj][Mm][Dd]ict)(?! Surface Forms)(.*)|新和英.*|日本語文法辞典.*)(\[object Object\])?$ {{~/set~}}
+       {{~#set "utility-dict-regex"~}} ^(NHK.*|シン・漢字遣い参考|JMDict Surface Forms)(\[object Object\])?$ {{~/set~}}
+       {{~#set "ignored-dict-regex"~}} ^(ADD IGNORED DICTIONARIES HERE)(\[object Object\])?$ {{~/set~}}
 
-        {{~! OTHER ~}}
-        {{~! https://stackoverflow.com/questions/6787716/regular-expression-for-japanese-characters ~}}
-        {{~#set "jp-characters-regex"~}}[一-龠]+|[ぁ-ゔ]+|[ァ-ヴー]+{{~/set~}}
+       {{~! OPTIONS ~}}
+       {{~! valid values: "bilingual", "monolingual" ~}}
+       {{~#set "opt-first-definition-type" "bilingual"}}{{/set~}}
+
+
+
+
 
    </details>
    <br>
@@ -260,353 +260,355 @@ add the following template code as follows:
    <details>
    <summary><i>Click here to show the template code to copy.</i></summary>
 
-        {{~! NOTE: this should be put at the very bottom of the templates section! ~}}
-
-        {{~!
-            ==================
-             helper functions
-            ==================
-        ~}}
-
-        {{~! categorizes into 3 types: "bilingual", "monolingual", or "pitch-accent" ~}}
-        {{~#*inline "jpmn-get-dict-type"~}}
-            {{~#if (op "!==" (regexMatch (get "bilingual-dict-regex") "gu" dictionaryName) "")~}}
-                bilingual
-            {{~else if (op "!==" (regexMatch (get "pitch-accent-dict-regex") "gu" dictionaryName) "")~}}
-                pitch-accent
-            {{~else~}}
-                {{~! assumed that anything else is a monolingual dictionary ~}}
-                monolingual
-            {{~/if~}}
-        {{~/inline~}}
-
-        {{~#*inline "jpmn-get-primary-definition-dict"~}}
-            {{~#scope~}}
-
-                {{~! first-dictionary === null <=> no valid dictionary was found ~}}
-                {{~#set "first-dictionary" null}}{{/set~}}
-
-                {{~#each definition.definitions~}}
-
-                    {{~#set "test-dict-name"}}{{~> jpmn-get-dict-type . dictionaryName=dictionary ~}}{{/set~}}
-                    {{~#if (op "===" (get "test-dict-name") (get "opt-first-dictionary-type"))~}}
-                        {{~#if (op "===" null (get "first-dictionary"))~}}
-                            {{~#set "first-dictionary" dictionary~}}{{~/set~}}
-                        {{~/if~}}
-                    {{~/if~}}
-
-                {{~/each~}}
-
-
-                {{~! first bilingual dictionary instead, last resort ~}}
-                {{~#if (op "===" (get "first-dictionary") null)~}}
-
-                    {{~#each definition.definitions~}}
-
-                        {{~#set "test-dict-name"}}{{~> jpmn-get-dict-type . dictionaryName=dictionary ~}}{{/set~}}
-                        {{~#if (op "===" (get "test-dict-name") (get "opt-second-dictionary-type"))~}}
-                            {{~#if (op "===" null (get "first-dictionary"))~}}
-                                {{~#set "first-dictionary" dictionary~}}{{~/set~}}
-                            {{~/if~}}
-                        {{~/if~}}
-
-                    {{~/each~}}
-
-                {{~/if~}}
-
-                {{~#get "first-dictionary"~}}{{~/get~}}
-
-            {{~/scope~}}
-
-        {{~/inline~}}
-
-
-        {{~! custom glossary-single function for additional regex parsing per dictionary ~}}
-        {{#*inline "jpmn-glossary-single"}}
-            {{~#scope~}}
-                {{~#if (op "===" dictionary "NHK日本語発音アクセント新辞典")~}}
-                    {{~#regexReplace "<br> ・" "<br>" "g"~}}
-                        {{~> jpmn-glossary-single-2 . brief=../brief noDictionaryTag=../noDictionaryTag ~}}
-                    {{~/regexReplace~}}
-                {{~else~}}
-                    {{~> jpmn-glossary-single-2 . brief=../brief noDictionaryTag=../noDictionaryTag ~}}
-                {{~/if~}}
-            {{~/scope~}}
-        {{/inline}}
-
-
-        {{~! custom glossary-single function to remove italics if necessary ~}}
-        {{#*inline "jpmn-glossary-single-2"}}
-            {{~#unless brief~}}
-                {{~#scope~}}
-
-                    {{~! only italics if jp-characters-regex finds no matches ~}}
-                    {{~#set "italics-start"}}{{/set~}}
-                    {{~#set "italics-end"}}{{/set~}}
-                    {{~#if (op "===" (regexMatch (get "jp-characters-regex") "u" dictionary) "")~}}
-                        {{~#set "italics-start"}}<i>{{/set~}}
-                        {{~#set "italics-end"}}</i>{{/set~}}
-                    {{~/if~}}
-
-                    {{~#set "any" false}}{{/set~}}
-                    {{~#each definitionTags~}}
-                        {{~#if (op "||" (op "!" @root.compactTags) (op "!" redundant))~}}
-                            {{~#if (get "any")}}, {{else}}{{#get "italics-start"}}{{/get}}({{/if~}}
-                            {{name}}
-                            {{~#set "any" true}}{{/set~}}
-                        {{~/if~}}
-                    {{~/each~}}
-                    {{~#unless noDictionaryTag~}}
-                        {{~#if (op "||" (op "!" @root.compactTags) (op "!==" dictionary (get "previousDictionary")))~}}
-                            {{~#if (get "any")}}, {{else}}{{#get "italics-start"}}{{/get}}({{/if~}}
-                            {{dictionary}}
-                            {{~#set "any" true}}{{/set~}}
-                        {{~/if~}}
-                    {{~/unless~}}
-                    {{~#if (get "any")}}){{#get "italics-end"}}{{/get}} {{/if~}}
-                {{~/scope~}}
-                {{~#if only~}}({{#each only}}{{.}}{{#unless @last}}, {{/unless}}{{/each}} only) {{/if~}}
-            {{~/unless~}}
-            {{~#if (op "<=" glossary.length 1)~}}
-                {{#each glossary}}{{#formatGlossary ../dictionary}}{{{.}}}{{/formatGlossary}}{{/each}}
-            {{~else if @root.compactGlossaries~}}
-                {{#each glossary}}{{#formatGlossary ../dictionary}}{{{.}}}{{/formatGlossary}}{{#unless @last}} | {{/unless}}{{/each}}
-            {{~else~}}
-                <ul>{{#each glossary}}<li>{{#formatGlossary ../dictionary}}{{{.}}}{{/formatGlossary}}</li>{{/each}}</ul>
-            {{~/if~}}
-            {{~#set "previousDictionary" dictionary~}}{{~/set~}}
-        {{/inline}}
-
-
-        {{~!
-            =============
-             frequencies
-            =============
-        ~}}
-
-        {{#*inline "s"}}{{/inline}}
-
-        {{#*inline "jpmn-frequencies"}}
-            {{~#if (op ">" definition.frequencies.length 0)~}}
-                <div class="frequencies">
-                {{~#each definition.frequencies~}}
-                    <div class="frequencies__group" data-details="{{~dictionary~}}"> {{~s~}}
-                        <div class="frequencies__number"> {{~s~}}
-                            <span class="frequencies__number-inner">{{~frequency~}}</span> {{~s~}}
-                        </div> {{~s~}}
-                        <div class="frequencies__dictionary"> {{~s~}}
-                            <span class="frequencies__dictionary-inner"> {{~s~}}
-                                <span class="frequencies__dictionary-inner2">{{~dictionary~}}</span> {{~s~}}
-                            </span> {{~s~}}
-                        </div> {{~s~}}
-                    </div>
-                {{~/each~}}
-                </div>
-            {{~/if~}}
-        {{/inline}}
-
-
-        {{~!
-            ==============
-             pitch accent
-            ==============
-        ~}}
-
-        {{#*inline "jpmn-pitch-accent-graphs"}}
-            {{~#if (op ">" pitchCount 0)~}}
-                {{~#each pitches~}}
-                    <div class="pa-graphs__group" data-details="{{dictionary}}"> {{~s~}}
-                        <div class="pa-graphs__dictionary"> {{~s~}}
-                            <div class="pa-graphs__dictionary-inner"> {{~s~}}
-                                {{~dictionary~}}
-                            </div> {{~s~}}
-                        </div> {{~s~}}
-                        <ol> {{~s~}}
-                            {{~#each pitches~}}
-                                <li>
-                                    {{~> pitch-accent-item-disambiguation~}}
-
-                                    {{~#scope~}}
-                                        {{~#set "any" false}}{{/set~}}
-                                        {{~#each tags~}}
-                                            {{~#if (get "any")}}, {{else}}({{/if~}}
-                                            {{name}}
-                                            {{~#set "any" true}}{{/set~}}
-                                        {{~/each~}}
-                                        {{~#if (get "any")}}) {{/if~}}
-                                    {{~/scope~}}
-
-                                    {{~> pitch-accent-item format="graph"~}}
-                                </li>
-                            {{~/each~}}
-                        </ol> {{~s~}}
-                    </div>
-                {{~/each~}}
-            {{~else~}}
-                <div class="pa-graphs__none"> {{~s~}}
-                    <div class="pa-graphs__none-inner"> {{~s~}}
-                        No pitch accent data {{~s~}}
-                    </div> {{~s~}}
-                </div> {{~s~}}
-            {{~/if~}}
-        {{/inline}}
-
-
-        {{~!
-            ==============
-             dictionaries
-            ==============
-        ~}}
-
-
-        {{~! primary def: first monolingual (or first bilingual if no monolingual dicts found) ~}}
-        {{~#*inline "jpmn-primary-definition"~}}
-
-            {{~#scope~}}
-
-                {{~#set "primary-dictionary"}}{{~> jpmn-get-primary-definition-dict . ~}}{{/set~}}
-
-                {{~#if (op "!==" (get "primary-dictionary") "")~}}
-                    <ol>
-                    {{~#each definition.definitions~}}
-                        {{~#if (op "===" dictionary (get "primary-dictionary"))~}}
-                            <li data-details="{{~dictionary~}}">
-                                {{~> jpmn-glossary-single . brief=../brief noDictionaryTag=../noDictionaryTag ~}}
-                            </li>
-                        {{~/if~}}
-                    {{~/each~}}
-                    </ol>
-                {{~/if~}}
-
-            {{~/scope~}}
-
-        {{~/inline~}}
-
-
-        {{~! secondary def: first bilingual that isn't the primary def ~}}
-        {{~#*inline "jpmn-secondary-definition"~}}
-
-            {{~#scope~}}
-
-                {{~#set "first-dict" null}}{{/set~}}
-
-                {{~#set "primary-dictionary"}}{{~> jpmn-get-primary-definition-dict . ~}}{{/set~}}
-
-                {{~#if (op "!==" (get "primary-dictionary") "")~}}
-
-                    {{~! looks to see if another dictionary exists ~}}
-                    {{~#set "valid-dict" false}}{{/set~}}
-
-                    {{~#each definition.definitions~}}
-                        {{~#set "test-dict-name"}}{{~> jpmn-get-dict-type . dictionaryName=dictionary ~}}{{/set~}}
-                        {{~#if (op "&&" (op "===" (get "test-dict-name") "bilingual") (op "!==" (get "primary-dictionary") dictionary))~}}
-                            {{~#set "valid-dict" true}}{{/set~}}
-                        {{~/if~}}
-                    {{~/each~}}
-
-                    {{~#if (get "valid-dict") ~}}
-                        <ol>
-                        {{~#each definition.definitions~}}
-                            {{~#set "test-dict-name"}}{{~> jpmn-get-dict-type . dictionaryName=dictionary ~}}{{/set~}}
-                            {{~#if (op "&&" (op "===" (get "test-dict-name") "bilingual") (op "!==" (get "primary-dictionary") dictionary))~}}
-
-                                {{~#if (get "opt-second-def-only-use-first-dict")}}
-                                    {{~#if (op "===" (get "first-dict") null)}}
-                                        {{~#set "first-dict" dictionary}}{{/set~}}
-                                    {{~/if~}}
-                                    {{~#if (op "===" (get "first-dict") dictionary)~}}
-                                        <li data-details="{{~dictionary~}}">
-                                            {{~> jpmn-glossary-single . brief=../brief noDictionaryTag=../noDictionaryTag ~}}
-                                        </li>
-                                    {{~/if~}}
-                                {{~else~}}
-                                    <li data-details="{{~dictionary~}}">
-                                        {{~> jpmn-glossary-single . brief=../brief noDictionaryTag=../noDictionaryTag ~}}
-                                    </li>
-                                {{~/if~}}
-
-                            {{~/if~}}
-                        {{~/each~}}
-                        </ol>
-                    {{~/if~}}
-                {{~/if~}}
-
-            {{~/scope~}}
-
-        {{~/inline~}}
-
-
-        {{~! extra def: other monolingual defs (excluding primary def) ~}}
-        {{~#*inline "jpmn-extra-definitions"~}}
-
-            {{~#scope~}}
-
-                {{~#set "primary-dictionary"}}{{~> jpmn-get-primary-definition-dict . ~}}{{/set~}}
-
-                {{~#if (op "!==" (get "primary-dictionary") "")~}}
-
-                    {{~! looks to see if another dictionary exists ~}}
-                    {{~#set "valid-dict" false}}{{/set~}}
-
-                    {{~#each definition.definitions~}}
-                        {{~#set "test-dict-name"}}{{~> jpmn-get-dict-type . dictionaryName=dictionary ~}}{{/set~}}
-                        {{~#if (op "&&" (op "===" (get "test-dict-name") "monolingual") (op "!==" (get "primary-dictionary") dictionary))~}}
-                            {{~#set "valid-dict" true}}{{/set~}}
-                        {{~/if~}}
-                    {{~/each~}}
-
-                    {{~#if (get "valid-dict") ~}}
-                        <ol>
-                        {{~#each definition.definitions~}}
-                            {{~#set "test-dict-name"}}{{~> jpmn-get-dict-type . dictionaryName=dictionary ~}}{{/set~}}
-                            {{~#if (op "&&" (op "===" (get "test-dict-name") "monolingual") (op "!==" (get "primary-dictionary") dictionary))~}}
-                                <li data-details="{{~dictionary~}}">
-                                    {{~> jpmn-glossary-single . brief=../brief noDictionaryTag=../noDictionaryTag ~}}
-                                </li>
-                            {{~/if~}}
-                        {{~/each~}}
-                        </ol>
-                    {{~/if~}}
-                {{~/if~}}
-
-            {{~/scope~}}
-
-        {{~/inline~}}
-
-
-
-        {{~! pitch accent info: all pitch accent info dictionaries ~}}
-
-        {{~#*inline "jpmn-pitch-accent-dicts"~}}
-
-            {{~#scope~}}
-
-                {{~! looks to see if another dictionary exists ~}}
-                {{~#set "valid-dict" false}}{{/set~}}
-
-                {{~#each definition.definitions~}}
-                    {{~#set "test-dict-name"}}{{~> jpmn-get-dict-type . dictionaryName=dictionary ~}}{{/set~}}
-                    {{~#if (op "===" (get "test-dict-name") "pitch-accent")~}}
-                        {{~#set "valid-dict" true}}{{/set~}}
-                    {{~/if~}}
-                {{~/each~}}
-
-                {{~#if (get "valid-dict") ~}}
-                    <ol>
-                    {{~#each definition.definitions~}}
-                        {{~#set "test-dict-name"}}{{~> jpmn-get-dict-type . dictionaryName=dictionary ~}}{{/set~}}
-                        {{~#if (op "===" (get "test-dict-name") "pitch-accent")~}}
-                            <li data-details="{{~dictionary~}}">
-                                {{~> jpmn-glossary-single . brief=../brief noDictionaryTag=../noDictionaryTag ~}}
-                            </li>
-                        {{~/if~}}
-                    {{~/each~}}
-                    </ol>
-                {{~/if~}}
-
-            {{~/scope~}}
-
-        {{~/inline~}}
+
+       {{~! NOTE: this should be put at the very bottom of the templates section! ~}}
+
+       {{~!
+           ==================
+            helper functions
+           ==================
+       ~}}
+
+       {{#*inline "s"}}{{/inline}}
+
+       {{~! categorizes into 3 types: "bilingual", "monolingual", or "pitch-accent" ~}}
+       {{~#*inline "jpmn-get-dict-type"~}}
+           {{~#if (op "!==" (regexMatch (get "ignored-dict-regex") "gu" dictionaryName) "")~}}
+               ignored
+           {{~else if (op "!==" (regexMatch (get "bilingual-dict-regex") "gu" dictionaryName) "")~}}
+               bilingual
+           {{~else if (op "!==" (regexMatch (get "utility-dict-regex") "gu" dictionaryName) "")~}}
+               utility
+           {{~else~}}
+               {{~! assumed that anything else is a monolingual dictionary ~}}
+               monolingual
+           {{~/if~}}
+       {{~/inline~}}
+
+
+       {{~! primary def: first monolingual (or first bilingual if no monolingual dicts found) ~}}
+       {{~#*inline "jpmn-get-primary-definition-dict"~}}
+           {{~#scope~}}
+
+
+               {{~#if (op "===" (get "opt-dictionary-export") "bilingual")~}}
+                   {{~#set "first-definition-search-type-1" "bilingual"}}{{/set~}}
+                   {{~#set "first-definition-search-type-2" "monolingual"}}{{/set~}}
+               {{~else~}}
+                   {{~#set "first-definition-search-type-1" "monolingual"}}{{/set~}}
+                   {{~#set "first-definition-search-type-2" "bilingual"}}{{/set~}}
+               {{~/if~}}
+
+
+               {{~! first-dictionary === null <=> no valid dictionary was found ~}}
+               {{~#set "first-dictionary" null}}{{/set~}}
+
+               {{~#each definition.definitions~}}
+
+                   {{~#set "test-dict-name"}}{{~> jpmn-get-dict-type . dictionaryName=dictionary ~}}{{/set~}}
+                   {{~#if (op "===" (get "test-dict-name") (get "first-definition-search-type-1"))~}}
+                       {{~#if (op "===" null (get "first-dictionary"))~}}
+                           {{~#set "first-dictionary" dictionary~}}{{~/set~}}
+                       {{~/if~}}
+                   {{~/if~}}
+
+               {{~/each~}}
+
+
+               {{~! uses other dictionary type, last resort ~}}
+               {{~#if (op "===" (get "first-dictionary") null)~}}
+
+                   {{~#each definition.definitions~}}
+
+                       {{~#set "test-dict-name"}}{{~> jpmn-get-dict-type . dictionaryName=dictionary ~}}{{/set~}}
+                       {{~#if (op "===" (get "test-dict-name") (get "first-definition-search-type-2"))~}}
+                           {{~#if (op "===" null (get "first-dictionary"))~}}
+                               {{~#set "first-dictionary" dictionary~}}{{~/set~}}
+                           {{~/if~}}
+                       {{~/if~}}
+
+                   {{~/each~}}
+
+               {{~/if~}}
+
+               {{~#get "first-dictionary"~}}{{~/get~}}
+
+           {{~/scope~}}
+
+       {{~/inline~}}
+
+
+       {{~! custom glossary-single function for additional regex parsing per dictionary ~}}
+       {{~! OVERRIDES brief and noDictionaryTag ~}}
+       {{#*inline "jpmn-glossary-single"}}
+           {{~#scope~}}
+               {{~#if (op "===" dictionary "NHK日本語発音アクセント新辞典")~}}
+                   {{~#regexReplace "<br> ・" "<br>" "g"~}}
+                       {{~> jpmn-glossary-single-override . ~}}
+                   {{~/regexReplace~}}
+               {{~else~}}
+                   {{~> jpmn-glossary-single-override . ~}}
+               {{~/if~}}
+           {{~/scope~}}
+       {{/inline}}
+
+
+       {{~! custom glossary-single function to add custom html around the dictionary and tags ~}}
+       {{#*inline "jpmn-glossary-single-override"}}
+
+           {{~#scope~}}
+
+               <span class="dict-group__tag-list"> {{~s~}}
+
+                   {{~! only italics if jp-characters-regex finds no matches ~}}
+                   {{~#set "italics-start"}}{{/set~}}
+                   {{~#set "italics-end"}}{{/set~}}
+
+                   {{~#set "any" false}}{{/set~}}
+                   {{~#each definitionTags~}}
+
+                       <span class="dict-group__tag dict-group__tag--name"> {{~s~}}
+                           <span class="dict-group__tag-inner"> {{~s~}}
+                               {{~name~}}
+                           </span> {{~s~}}
+                       </span> {{~s~}}
+
+                   {{~/each~}}
+                   {{~#unless noDictionaryTag~}}
+
+                       <span class="dict-group__tag dict-group__tag--dict"> {{~s~}}
+                           <span class="dict-group__tag-inner"> {{~s~}}
+                               {{~dictionary~}}
+                           </span> {{~s~}}
+                       </span> {{~s~}}
+
+                   {{~/unless~}}
+                   {{~#if (get "any")}}){{#get "italics-end"}}{{/get}} {{/if~}}
+
+               </span> {{~s~}}
+
+               <span class="dict-group__glossary"> {{~s~}}
+                   {{~#each glossary}}{{#formatGlossary ../dictionary}}{{{.}}}{{/formatGlossary}}{{#unless @last}} | {{/unless}}{{/each~}}
+               </span> {{~s~}}
+
+           {{~/scope~}}
+
+           {{~#if only~}}({{#each only}}{{.}}{{#unless @last}}, {{/unless}}{{/each}} only) {{/if~}}
+       {{/inline}}
+
+
+       {{~!
+           =============
+            frequencies
+           =============
+       ~}}
+
+       {{#*inline "jpmn-frequencies"}}
+           {{~#if (op ">" definition.frequencies.length 0)~}}
+               <div class="frequencies">
+               {{~#each definition.frequencies~}}
+                   <div class="frequencies__group" data-details="{{~dictionary~}}"> {{~s~}}
+                       <div class="frequencies__number"> {{~s~}}
+                           <span class="frequencies__number-inner">{{~frequency~}}</span> {{~s~}}
+                       </div> {{~s~}}
+                       <div class="frequencies__dictionary"> {{~s~}}
+                           <span class="frequencies__dictionary-inner"> {{~s~}}
+                               <span class="frequencies__dictionary-inner2">{{~dictionary~}}</span> {{~s~}}
+                           </span> {{~s~}}
+                       </div> {{~s~}}
+                   </div>
+               {{~/each~}}
+               </div>
+           {{~/if~}}
+       {{/inline}}
+
+
+       {{~!
+           ==============
+            pitch accent
+           ==============
+       ~}}
+
+       {{#*inline "jpmn-pitch-accent-graphs"}}
+           {{~#if (op ">" pitchCount 0)~}}
+               {{~#each pitches~}}
+                   <div class="pa-graphs__group" data-details="{{dictionary}}"> {{~s~}}
+                       <div class="pa-graphs__dictionary"> {{~s~}}
+                           <div class="pa-graphs__dictionary-inner"> {{~s~}}
+                               {{~dictionary~}}
+                           </div> {{~s~}}
+                       </div> {{~s~}}
+                       <ol> {{~s~}}
+                           {{~#each pitches~}}
+                               <li>
+                                   {{~> pitch-accent-item-disambiguation~}}
+
+                                   {{~#scope~}}
+                                       {{~#set "any" false}}{{/set~}}
+                                       {{~#each tags~}}
+                                           {{~#if (get "any")}}, {{else}}({{/if~}}
+                                           {{name}}
+                                           {{~#set "any" true}}{{/set~}}
+                                       {{~/each~}}
+                                       {{~#if (get "any")}}) {{/if~}}
+                                   {{~/scope~}}
+
+                                   {{~> pitch-accent-item format="graph"~}}
+                               </li>
+                           {{~/each~}}
+                       </ol> {{~s~}}
+                   </div>
+               {{~/each~}}
+           {{~/if~}}
+       {{/inline}}
+
+
+       {{~!
+           ==============
+            dictionaries
+           ==============
+       ~}}
+
+
+       {{~! primary def: first monolingual (or first bilingual if no monolingual dicts found) ~}}
+       {{~! does the reverse if opt-first-definition-type is "bilingual" ~}}
+       {{~#*inline "jpmn-primary-definition"~}}
+
+           {{~#scope~}}
+
+               {{~#set "primary-dictionary"}}{{~> jpmn-get-primary-definition-dict . ~}}{{/set~}}
+
+               {{~#if (op "!==" (get "primary-dictionary") "")~}}
+                   <ol>
+                   {{~#each definition.definitions~}}
+                       {{~#if (op "===" dictionary (get "primary-dictionary"))~}}
+                           <li data-details="{{~dictionary~}}">
+                               {{~> jpmn-glossary-single . brief=../brief noDictionaryTag=../noDictionaryTag ~}}
+                           </li>
+                       {{~/if~}}
+                   {{~/each~}}
+                   </ol>
+               {{~/if~}}
+
+           {{~/scope~}}
+
+       {{~/inline~}}
+
+
+       {{~! extra def: bilingual defs (excluding primary def) ~}}
+       {{~#*inline "jpmn-secondary-definition"~}}
+
+           {{~#scope~}}
+
+               {{~#set "primary-dictionary"}}{{~> jpmn-get-primary-definition-dict . ~}}{{/set~}}
+
+               {{~#if (op "!==" (get "primary-dictionary") "")~}}
+
+                   {{~! looks to see if another dictionary exists ~}}
+                   {{~#set "valid-dict" false}}{{/set~}}
+
+                   {{~#each definition.definitions~}}
+                       {{~#set "test-dict-name"}}{{~> jpmn-get-dict-type . dictionaryName=dictionary ~}}{{/set~}}
+                       {{~#if (op "&&" (op "===" (get "test-dict-name") "bilingual") (op "!==" (get "primary-dictionary") dictionary))~}}
+                           {{~#set "valid-dict" true}}{{/set~}}
+                       {{~/if~}}
+                   {{~/each~}}
+
+                   {{~#if (get "valid-dict") ~}}
+                       <ol>
+                       {{~#each definition.definitions~}}
+                           {{~#set "test-dict-name"}}{{~> jpmn-get-dict-type . dictionaryName=dictionary ~}}{{/set~}}
+                           {{~#if (op "&&" (op "===" (get "test-dict-name") "bilingual") (op "!==" (get "primary-dictionary") dictionary))~}}
+
+                               <li data-details="{{~dictionary~}}">
+                                   {{~> jpmn-glossary-single . brief=../brief noDictionaryTag=../noDictionaryTag ~}}
+                               </li>
+
+                           {{~/if~}}
+                       {{~/each~}}
+                       </ol>
+                   {{~/if~}}
+               {{~/if~}}
+
+           {{~/scope~}}
+
+       {{~/inline~}}
+
+
+       {{~! extra def: monolingual defs (excluding primary def) ~}}
+       {{~#*inline "jpmn-extra-definitions"~}}
+
+           {{~#scope~}}
+
+               {{~#set "primary-dictionary"}}{{~> jpmn-get-primary-definition-dict . ~}}{{/set~}}
+
+               {{~#if (op "!==" (get "primary-dictionary") "")~}}
+
+                   {{~! looks to see if another dictionary exists ~}}
+                   {{~#set "valid-dict" false}}{{/set~}}
+
+                   {{~#each definition.definitions~}}
+                       {{~#set "test-dict-name"}}{{~> jpmn-get-dict-type . dictionaryName=dictionary ~}}{{/set~}}
+                       {{~#if (op "&&" (op "===" (get "test-dict-name") "monolingual") (op "!==" (get "primary-dictionary") dictionary))~}}
+                           {{~#set "valid-dict" true}}{{/set~}}
+                       {{~/if~}}
+                   {{~/each~}}
+
+                   {{~#if (get "valid-dict") ~}}
+                       <ol>
+                       {{~#each definition.definitions~}}
+                           {{~#set "test-dict-name"}}{{~> jpmn-get-dict-type . dictionaryName=dictionary ~}}{{/set~}}
+                           {{~#if (op "&&" (op "===" (get "test-dict-name") "monolingual") (op "!==" (get "primary-dictionary") dictionary))~}}
+                               <li data-details="{{~dictionary~}}">
+                                   {{~> jpmn-glossary-single . brief=../brief noDictionaryTag=../noDictionaryTag ~}}
+                               </li>
+                           {{~/if~}}
+                       {{~/each~}}
+                       </ol>
+                   {{~/if~}}
+               {{~/if~}}
+
+           {{~/scope~}}
+
+       {{~/inline~}}
+
+
+
+       {{~! pitch accent info: all pitch accent info dictionaries ~}}
+
+       {{~#*inline "jpmn-utility-dictionaries"~}}
+
+           {{~#scope~}}
+
+               {{~! looks to see if another dictionary exists ~}}
+               {{~#set "valid-dict" false}}{{/set~}}
+
+               {{~#each definition.definitions~}}
+                   {{~#set "test-dict-name"}}{{~> jpmn-get-dict-type . dictionaryName=dictionary ~}}{{/set~}}
+                   {{~#if (op "===" (get "test-dict-name") "utility")~}}
+                       {{~#set "valid-dict" true}}{{/set~}}
+                   {{~/if~}}
+               {{~/each~}}
+
+               {{~#if (get "valid-dict") ~}}
+                   <ol>
+                   {{~#each definition.definitions~}}
+                       {{~#set "test-dict-name"}}{{~> jpmn-get-dict-type . dictionaryName=dictionary ~}}{{/set~}}
+                       {{~#if (op "===" (get "test-dict-name") "utility")~}}
+                           <li data-details="{{~dictionary~}}">
+                               {{~> jpmn-glossary-single . brief=../brief noDictionaryTag=../noDictionaryTag ~}}
+                           </li>
+                       {{~/if~}}
+                   {{~/each~}}
+                   </ol>
+               {{~/if~}}
+
+           {{~/scope~}}
+
+       {{~/inline~}}
+
+
+
 
    </details>
    <br>
@@ -765,6 +767,5 @@ If everything is setup correctly, then the difficult part is finally done!
 The cards can now be created at ease, and now all that's left is understanding how to
 use and edit the card itself.
 Head over to [Usage](usage) to see exactly that.
-
 
 

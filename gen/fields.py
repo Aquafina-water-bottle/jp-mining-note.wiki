@@ -28,7 +28,6 @@ FIELDS = {
     "WordPitch": {
         "auto_fill": True,
         "customize": False,
-        "setup": "",
     },
 
     "PrimaryDefinition": {
@@ -47,107 +46,90 @@ FIELDS = {
     "SentenceReading": {
         "auto_fill": True,
         "customize": False,
-        "setup": "",
     },
 
     "AltDisplay": {
         "auto_fill": False,
         "customize": False,
-        "setup": "",
     },
 
     "AltDisplayPASentenceCard": {
         "auto_fill": False,
         "customize": False,
-        "setup": "",
     },
 
     "AdditionalNotes": {
         "auto_fill": False,
         "customize": False,
-        "setup": "",
     },
 
     "IsSentenceCard": {
         "auto_fill": False,
         "customize": True,
-        "setup": "",
     },
 
     "IsClickCard": {
         "auto_fill": False,
         "customize": True,
-        "setup": "",
         "personal_setup": "1",
     },
 
     "IsHoverCard": {
         "auto_fill": False,
         "customize": True,
-        "setup": "",
     },
 
     "IsTargetedSentenceCard": {
         "auto_fill": False,
         "customize": True,
-        "setup": "",
     },
 
     "PAShowInfo": {
         "auto_fill": False,
         "customize": True,
-        "setup": "",
         "personal_setup": "1",
     },
 
     "PASeparateWordCard": {
         "auto_fill": False,
         "customize": True,
-        "setup": "",
     },
 
     "PASeparateSentenceCard": {
         "auto_fill": False,
         "customize": True,
-        "setup": "",
     },
 
     "PATestOnlyWord": {
         "auto_fill": False,
         "customize": True,
-        "setup": "",
         "personal_setup": "1",
     },
 
     "PADoNotTest": {
         "auto_fill": False,
         "customize": True,
-        "setup": "",
     },
 
     "SeparateClozeDeletionCard": {
         "auto_fill": False,
         "customize": True,
-        "setup": "",
     },
 
     "Hint": {
         "auto_fill": False,
         "customize": False,
-        "setup": "",
     },
 
     "HintNotHidden": {
         "auto_fill": False,
         "customize": False,
-        "setup": "",
         "anime_cards_import": "Hint",
     },
 
     "Picture": {
         "auto_fill": True,
         "customize": False,
-        "setup": "",
         "anime_cards_import": "Picture",
     },
 
@@ -161,7 +143,6 @@ FIELDS = {
     "SentenceAudio": {
         "auto_fill": True,
         "customize": False,
-        "setup": "",
         "anime_cards_import": "SentenceAudio",
     },
 
@@ -205,7 +186,6 @@ FIELDS = {
     "Comment": {
         "auto_fill": False,
         "customize": False,
-        "setup": "",
     },
 
 }

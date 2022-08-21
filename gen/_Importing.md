@@ -17,10 +17,9 @@ general notes:
 example with animecards:
 | jp-mining-note | Anime Card |
 |------|-----|
-| Key | front |
-...
-
-- TODO auto-generate above actually (auto update with any field changes)
+{% for f, v in FIELDS.items() -%}
+| {{ f }} | {{ "`" + v["anime_cards_import"] + "`" if "anime_cards_import" in v else "" }} |
+{% endfor %}
 
 
 (anything not specified will be set to `(Nothing)`
