@@ -272,38 +272,3 @@ li.definition-item[data-dictionary='新和英'] {
 {% endfor %}
 
 
-|  Anki Fields               | Yomichan Format                                   |
-|----------------------------|---------------------------------------------------|
-|  Key                       | `{expression}`                                    |
-|  Word                      | `{expression}`                                    |
-|  WordReading               | `{furigana-plain}`                                |
-|  WordPitch                 |                                                   |
-|  PrimaryDefinition         | `{jpmn-primary-definition}`                       |
-|  Sentence                  | `{cloze-prefix}<b>{cloze-body}</b>{cloze-suffix}` |
-|  SentenceReading           |                                                   |
-|  AltDisplay                |                                                   |
-|  AltDisplayPASentenceCard  |                                                   |
-|  AdditionalNotes           |                                                   |
-| *IsSentenceCard            |                                                   |
-| *IsClickCard               | `1`                                               |
-| *IsHoverCard               |                                                   |
-| *ForceHighlightSentence    |                                                   |
-| *PASeparateWordCard        |                                                   |
-| *PASeparateSentenceCard    | `1`                                               |
-| *PAShowInfo                | `1`                                               |
-| *PATestOnlyWord            |                                                   |
-| *PADoNotTest               |                                                   |
-| *SeparateClozeDeletionCard |                                                   |
-|  Hint                      |                                                   |
-|  HintNotHidden             |                                                   |
-|  Picture                   |                                                   |
-|  WordAudio                 | `{audio}`                                         |
-|  SentenceAudio             |                                                   |
-|  PAGraphs                  | `{jpmn-pitch-accent-graphs}`                      |
-|  PADictionaries            | `{jpmn-pitch-accent-dicts}`                       |
-|  PASilence                 | `[sound:silence.wav]`                             |
-|  FrequenciesStylized       | `{jpmn-frequencies}`                              |
-|  SecondaryDefinition       | `{jpmn-secondary-definition}`                     |
-|  ExtraDefinitions          | `{jpmn-extra-definitions}`                        |
-|  Comment                   |                                                   |
-
