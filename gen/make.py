@@ -77,11 +77,11 @@ class Generator:
 
         c = sharex_code
 
-        # removes more than 1 newline
-        c = rx_MORE_THAN_ONE_NEWLINE.sub("\n", c)
-
         # removes comments
         c = rx_COMMENT.sub("\n", c)
+
+        # removes more than 1 newline
+        c = rx_MORE_THAN_ONE_NEWLINE.sub("\n", c)
 
         # removes trailing whitespace
         c = rx_TRAILING_WHITESPACE.sub("\n", c)
