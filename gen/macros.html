@@ -1,5 +1,9 @@
+{% import "sharex_input.ps1" as sharex %}
 
 {% macro sharex_display(text) %}
+
+{%- set text = sharex.COMMON_FRONT + text -%}
+
 ```
 {% autoescape false -%}
 {{ sharex_arg(text) }}

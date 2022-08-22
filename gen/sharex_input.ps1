@@ -3,7 +3,6 @@
 # ==============
 
 {% set COMMON_FRONT %}
-
 # (common begin)
 
 function Run-Json {
@@ -15,6 +14,12 @@ function Run-Json {
 
     return $data;
 };
+
+# (common end)
+{% endset %}
+
+
+{% set BROWSE_CARD %}
 
 function Anki-Browse {
     param( $query );
@@ -38,9 +43,9 @@ function Anki-Browse {
 #self.gui_browse("nid:1") -- impossible nid
 Anki-Browse 'nid:1';
 
-# (common end)
-
 {% endset %}
+
+# use Anki-Browse 'nid:$curr_id_card'; at the end of the code block to properly refresh
 
 
 
@@ -54,8 +59,6 @@ Anki-Browse 'nid:1';
 
 
 {% set screenshot %}
-
-{{ COMMON_FRONT }}
 
 # gets only the file name
 $media_name = '$input' | Split-Path -leaf;
@@ -80,7 +83,7 @@ Run-Json @{
         note = @{
             id = $curr_note_id;
             fields = @{
-                Picture = "<img src=`"$media_name`">";
+                Picture = "<img data-editor-shrink=`"true`" src=`"$media_name`">";
             }
         }
     }
@@ -99,8 +102,6 @@ Run-Json @{
     }
 };
 
-Anki-Browse "nid:$curr_note_id";
-
 {% endset %}
 
 
@@ -115,8 +116,6 @@ Anki-Browse "nid:$curr_note_id";
 
 
 {% set screenshot_and_clipboard %}
-
-{{ COMMON_FRONT }}
 
 
 $clipboard = (Get-Clipboard | where{$_ -ne ""}) -join "<br>";
@@ -144,7 +143,7 @@ Run-Json @{
         note = @{
             id = $curr_note_id;
             fields = @{
-                Picture = "<img src=`"$media_name`">";
+                Picture = "<img data-editor-shrink=`"true`" src=`"$media_name`">";
                 AdditionalNotes = $clipboard;
             }
         }
@@ -164,8 +163,6 @@ Run-Json @{
     }
 };
 
-Anki-Browse "nid:$curr_note_id";
-
 {% endset %}
 
 
@@ -181,8 +178,6 @@ Anki-Browse "nid:$curr_note_id";
 
 
 {% set audio %}
-
-{{ COMMON_FRONT }}
 
 # gets only the file name
 $media_name = '$input' | Split-Path -leaf;
@@ -213,8 +208,6 @@ Run-Json @{
     }
 };
 
-Anki-Browse "nid:$curr_note_id";
-
 {% endset %}
 
 
@@ -227,8 +220,6 @@ Anki-Browse "nid:$curr_note_id";
 # =================
 
 {% set update_sentence %}
-
-{{ COMMON_FRONT }}
 
 
 $clipboard = (Get-Clipboard | where{$_ -ne ''}) -join '';
@@ -281,8 +272,6 @@ Run-Json @{
     }
 };
 
-Anki-Browse "nid:$curr_note_id";
-
 {% endset %}
 
 
@@ -296,8 +285,6 @@ Anki-Browse "nid:$curr_note_id";
 # ====================
 
 {% set copy_from_previous %}
-
-{{ COMMON_FRONT }}
 
 
 $added_notes = Run-Json @{
@@ -349,8 +336,6 @@ foreach ($tag in $prev_note_data.result.tags) {
     }
 };
 
-Anki-Browse "nid:$curr_note_id";
-
 {% endset %}
 
 
@@ -365,9 +350,6 @@ Anki-Browse "nid:$curr_note_id";
 # ===================
 
 {% set fix_sent_and_freq %}
-
-{{ COMMON_FRONT }}
-
 
 $added_notes = Run-Json @{
     action = 'findNotes';
@@ -415,7 +397,5 @@ Run-Json @{
         notes = @($curr_note_id);
     }
 };
-
-Anki-Browse "nid:$prev_note_id";
 
 {% endset %}
