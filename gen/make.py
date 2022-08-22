@@ -17,7 +17,7 @@ class Generator:
     handles file generation with jinja2, sass, or just copying
     """
 
-    def __init__(self, jinja_root_folder: str = ""):
+    def __init__(self, jinja_root_folder: str = "", sharex_only=False):
         self.jinja_root_folder = jinja_root_folder
         self.env = Environment(
             loader=FileSystemLoader(jinja_root_folder),
@@ -58,7 +58,6 @@ class Generator:
         self,
         input_file: str,
         output_file: str,
-        sharex=False,
     ):
         """
         input and output is rooted at (repo root)/gen by default (ran under (root)/gen)
@@ -128,7 +127,7 @@ def get_args():
 def main():
     args = get_args()
 
-    generator = Generator()
+    generator = Generator(sharex_only=args.sharex_only)
 
     # TODO change to automated with _
     if args.sharex_only:
