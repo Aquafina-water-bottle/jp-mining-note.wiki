@@ -78,7 +78,7 @@ Run-Json @{
     version = 6;
     params = @{
         note = @{
-            id = $curr_note_id
+            id = $curr_note_id;
             fields = @{
                 Picture = "<img src=`"$media_name`">";
             }
@@ -142,7 +142,7 @@ Run-Json @{
     version = 6;
     params = @{
         note = @{
-            id = $curr_note_id
+            id = $curr_note_id;
             fields = @{
                 Picture = "<img src=`"$media_name`">";
                 AdditionalNotes = $clipboard;
@@ -205,9 +205,9 @@ Run-Json @{
     version = 6;
     params = @{
         note = @{
-            id = $curr_note_id
+            id = $curr_note_id;
             fields = @{
-                SentenceAudio = "[sound:$media_name]"
+                SentenceAudio = "[sound:$media_name]";
             }
         }
     }
@@ -259,7 +259,7 @@ $result_sent = '';
 if ($curr_note_sent -match '<b>(?<bolded>.+)</b>') {
     $bolded = $matches['bolded'];
     # may not replace anything
-    $result_sent = $clipboard.replace($bolded, "<b>$bolded</b>")
+    $result_sent = $clipboard.replace($bolded, "<b>$bolded</b>");
 } else {
     # default
     $result_sent = $clipboard;

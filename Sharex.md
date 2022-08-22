@@ -10,12 +10,12 @@
 
 
 ```
--NoProfile -Command "function Run-Json { param( $json_map ); $json = $json_map | ConvertTo-Json -Depth 5; $data = Invoke-RestMethod -Uri http://127.0.0.1:8765 -Method Post -ContentType 'application/json; charset=UTF-8' -Body $json; return $data; }; function Anki-Browse { param( $query ); Run-Json @{ action = 'guiBrowse'; version = 6; params = @{ query = $query; } }; }; Anki-Browse 'nid:1'; $clipboard = (Get-Clipboard | where{$_ -ne \"\"}) -join \"<br>\"; $media_name = '$input' | Split-Path -leaf; $added_notes = Run-Json @{ action = 'findNotes'; version = 6; params = @{ query = 'added:1'; } }; $sorted_list = $added_notes.result | Sort-Object -Descending {[Long]$_}; $curr_note_id = $sorted_list[0]; Run-Json @{ action = 'updateNoteFields'; version = 6; params = @{ note = @{ id = $curr_note_id fields = @{ Picture = \"<img src=`\"$media_name`\">\"; AdditionalNotes = $clipboard; } } } }; if ($media_name -match '(?<tag>.+)_.*')) { $tag = $matches['tag']; } Run-Json @{ action = 'addTags'; version = 6; params = @{ notes = @($curr_note_id); tags = $tag; } }; Anki-Browse \"nid:$curr_note_id\";"
+-NoProfile -Command "function Run-Json { param( $json_map ); $json = $json_map | ConvertTo-Json -Depth 5; $data = Invoke-RestMethod -Uri http://127.0.0.1:8765 -Method Post -ContentType 'application/json; charset=UTF-8' -Body $json; return $data; }; function Anki-Browse { param( $query ); Run-Json @{ action = 'guiBrowse'; version = 6; params = @{ query = $query; } }; }; Anki-Browse 'nid:1'; $clipboard = (Get-Clipboard | where{$_ -ne \"\"}) -join \"<br>\"; $media_name = '$input' | Split-Path -leaf; $added_notes = Run-Json @{ action = 'findNotes'; version = 6; params = @{ query = 'added:1'; } }; $sorted_list = $added_notes.result | Sort-Object -Descending {[Long]$_}; $curr_note_id = $sorted_list[0]; Run-Json @{ action = 'updateNoteFields'; version = 6; params = @{ note = @{ id = $curr_note_id; fields = @{ Picture = \"<img src=`\"$media_name`\">\"; AdditionalNotes = $clipboard; } } } }; if ($media_name -match '(?<tag>.+)_.*')) { $tag = $matches['tag']; } Run-Json @{ action = 'addTags'; version = 6; params = @{ notes = @($curr_note_id); tags = $tag; } }; Anki-Browse \"nid:$curr_note_id\";"
 ```
 
 temp field
 ```
-function Run-Json { param( $json_map ); $json = $json_map | ConvertTo-Json -Depth 5; $data = Invoke-RestMethod -Uri http://127.0.0.1:8765 -Method Post -ContentType 'application/json; charset=UTF-8' -Body $json; return $data; }; function Anki-Browse { param( $query ); Run-Json @{ action = 'guiBrowse'; version = 6; params = @{ query = $query; } }; }; Anki-Browse 'nid:1'; $clipboard = (Get-Clipboard | where{$_ -ne ""}) -join "<br>"; $media_name = '$input' | Split-Path -leaf; $added_notes = Run-Json @{ action = 'findNotes'; version = 6; params = @{ query = 'added:1'; } }; $sorted_list = $added_notes.result | Sort-Object -Descending {[Long]$_}; $curr_note_id = $sorted_list[0]; Run-Json @{ action = 'updateNoteFields'; version = 6; params = @{ note = @{ id = $curr_note_id fields = @{ Picture = "<img src=`"$media_name`">"; AdditionalNotes = $clipboard; } } } }; if ($media_name -match '(?<tag>.+)_.*')) { $tag = $matches['tag']; } Run-Json @{ action = 'addTags'; version = 6; params = @{ notes = @($curr_note_id); tags = $tag; } }; Anki-Browse "nid:$curr_note_id";
+function Run-Json { param( $json_map ); $json = $json_map | ConvertTo-Json -Depth 5; $data = Invoke-RestMethod -Uri http://127.0.0.1:8765 -Method Post -ContentType 'application/json; charset=UTF-8' -Body $json; return $data; }; function Anki-Browse { param( $query ); Run-Json @{ action = 'guiBrowse'; version = 6; params = @{ query = $query; } }; }; Anki-Browse 'nid:1'; $clipboard = (Get-Clipboard | where{$_ -ne ""}) -join "<br>"; $media_name = '$input' | Split-Path -leaf; $added_notes = Run-Json @{ action = 'findNotes'; version = 6; params = @{ query = 'added:1'; } }; $sorted_list = $added_notes.result | Sort-Object -Descending {[Long]$_}; $curr_note_id = $sorted_list[0]; Run-Json @{ action = 'updateNoteFields'; version = 6; params = @{ note = @{ id = $curr_note_id; fields = @{ Picture = "<img src=`"$media_name`">"; AdditionalNotes = $clipboard; } } } }; if ($media_name -match '(?<tag>.+)_.*')) { $tag = $matches['tag']; } Run-Json @{ action = 'addTags'; version = 6; params = @{ notes = @($curr_note_id); tags = $tag; } }; Anki-Browse "nid:$curr_note_id";
 ```
 
 
@@ -88,7 +88,7 @@ function Run-Json { param( $json_map ); $json = $json_map | ConvertTo-Json -Dept
         version = 6;
         params = @{
             note = @{
-                id = $curr_note_id
+                id = $curr_note_id;
                 fields = @{
                     Picture = "<img src=`"$media_name`">";
                     AdditionalNotes = $clipboard;
@@ -124,12 +124,12 @@ function Run-Json { param( $json_map ); $json = $json_map | ConvertTo-Json -Dept
 
 
 ```
--NoProfile -Command "function Run-Json { param( $json_map ); $json = $json_map | ConvertTo-Json -Depth 5; $data = Invoke-RestMethod -Uri http://127.0.0.1:8765 -Method Post -ContentType 'application/json; charset=UTF-8' -Body $json; return $data; }; function Anki-Browse { param( $query ); Run-Json @{ action = 'guiBrowse'; version = 6; params = @{ query = $query; } }; }; Anki-Browse 'nid:1'; $media_name = '$input' | Split-Path -leaf; $added_notes = Run-Json @{ action = 'findNotes'; version = 6; params = @{ query = 'added:1'; } }; $sorted_list = $added_notes.result | Sort-Object -Descending {[Long]$_}; $curr_note_id = $sorted_list[0]; Run-Json @{ action = 'updateNoteFields'; version = 6; params = @{ note = @{ id = $curr_note_id fields = @{ Picture = \"<img src=`\"$media_name`\">\"; } } } }; if ($media_name -match '(?<tag>.+)_.*')) { $tag = $matches['tag'] } Run-Json @{ action = 'addTags'; version = 6; params = @{ notes = @($curr_note_id); tags = $tag; } }; Anki-Browse \"nid:$curr_note_id\";"
+-NoProfile -Command "function Run-Json { param( $json_map ); $json = $json_map | ConvertTo-Json -Depth 5; $data = Invoke-RestMethod -Uri http://127.0.0.1:8765 -Method Post -ContentType 'application/json; charset=UTF-8' -Body $json; return $data; }; function Anki-Browse { param( $query ); Run-Json @{ action = 'guiBrowse'; version = 6; params = @{ query = $query; } }; }; Anki-Browse 'nid:1'; $media_name = '$input' | Split-Path -leaf; $added_notes = Run-Json @{ action = 'findNotes'; version = 6; params = @{ query = 'added:1'; } }; $sorted_list = $added_notes.result | Sort-Object -Descending {[Long]$_}; $curr_note_id = $sorted_list[0]; Run-Json @{ action = 'updateNoteFields'; version = 6; params = @{ note = @{ id = $curr_note_id; fields = @{ Picture = \"<img src=`\"$media_name`\">\"; } } } }; if ($media_name -match '(?<tag>.+)_.*')) { $tag = $matches['tag'] } Run-Json @{ action = 'addTags'; version = 6; params = @{ notes = @($curr_note_id); tags = $tag; } }; Anki-Browse \"nid:$curr_note_id\";"
 ```
 
 temp field
 ```
-function Run-Json { param( $json_map ); $json = $json_map | ConvertTo-Json -Depth 5; $data = Invoke-RestMethod -Uri http://127.0.0.1:8765 -Method Post -ContentType 'application/json; charset=UTF-8' -Body $json; return $data; }; function Anki-Browse { param( $query ); Run-Json @{ action = 'guiBrowse'; version = 6; params = @{ query = $query; } }; }; Anki-Browse 'nid:1'; $media_name = '$input' | Split-Path -leaf; $added_notes = Run-Json @{ action = 'findNotes'; version = 6; params = @{ query = 'added:1'; } }; $sorted_list = $added_notes.result | Sort-Object -Descending {[Long]$_}; $curr_note_id = $sorted_list[0]; Run-Json @{ action = 'updateNoteFields'; version = 6; params = @{ note = @{ id = $curr_note_id fields = @{ Picture = "<img src=`"$media_name`">"; } } } }; if ($media_name -match '(?<tag>.+)_.*')) { $tag = $matches['tag'] } Run-Json @{ action = 'addTags'; version = 6; params = @{ notes = @($curr_note_id); tags = $tag; } }; Anki-Browse "nid:$curr_note_id";
+function Run-Json { param( $json_map ); $json = $json_map | ConvertTo-Json -Depth 5; $data = Invoke-RestMethod -Uri http://127.0.0.1:8765 -Method Post -ContentType 'application/json; charset=UTF-8' -Body $json; return $data; }; function Anki-Browse { param( $query ); Run-Json @{ action = 'guiBrowse'; version = 6; params = @{ query = $query; } }; }; Anki-Browse 'nid:1'; $media_name = '$input' | Split-Path -leaf; $added_notes = Run-Json @{ action = 'findNotes'; version = 6; params = @{ query = 'added:1'; } }; $sorted_list = $added_notes.result | Sort-Object -Descending {[Long]$_}; $curr_note_id = $sorted_list[0]; Run-Json @{ action = 'updateNoteFields'; version = 6; params = @{ note = @{ id = $curr_note_id; fields = @{ Picture = "<img src=`"$media_name`">"; } } } }; if ($media_name -match '(?<tag>.+)_.*')) { $tag = $matches['tag'] } Run-Json @{ action = 'addTags'; version = 6; params = @{ notes = @($curr_note_id); tags = $tag; } }; Anki-Browse "nid:$curr_note_id";
 ```
 
 
@@ -199,7 +199,7 @@ function Run-Json { param( $json_map ); $json = $json_map | ConvertTo-Json -Dept
         version = 6;
         params = @{
             note = @{
-                id = $curr_note_id
+                id = $curr_note_id;
                 fields = @{
                     Picture = "<img src=`"$media_name`">";
                 }
@@ -234,12 +234,12 @@ function Run-Json { param( $json_map ); $json = $json_map | ConvertTo-Json -Dept
 
 
 ```
--NoProfile -Command "function Run-Json { param( $json_map ); $json = $json_map | ConvertTo-Json -Depth 5; $data = Invoke-RestMethod -Uri http://127.0.0.1:8765 -Method Post -ContentType 'application/json; charset=UTF-8' -Body $json; return $data; }; function Anki-Browse { param( $query ); Run-Json @{ action = 'guiBrowse'; version = 6; params = @{ query = $query; } }; }; Anki-Browse 'nid:1'; $media_name = '$input' | Split-Path -leaf; $added_notes = Run-Json @{ action = 'findNotes'; version = 6; params = @{ query = 'added:1'; } }; $sorted_list = $added_notes.result | Sort-Object -Descending {[Long]$_}; $curr_note_id = $sorted_list[0]; Run-Json @{ action = 'updateNoteFields'; version = 6; params = @{ note = @{ id = $curr_note_id fields = @{ SentenceAudio = \"[sound:$media_name]\" } } } }; Anki-Browse \"nid:$curr_note_id\";"
+-NoProfile -Command "function Run-Json { param( $json_map ); $json = $json_map | ConvertTo-Json -Depth 5; $data = Invoke-RestMethod -Uri http://127.0.0.1:8765 -Method Post -ContentType 'application/json; charset=UTF-8' -Body $json; return $data; }; function Anki-Browse { param( $query ); Run-Json @{ action = 'guiBrowse'; version = 6; params = @{ query = $query; } }; }; Anki-Browse 'nid:1'; $media_name = '$input' | Split-Path -leaf; $added_notes = Run-Json @{ action = 'findNotes'; version = 6; params = @{ query = 'added:1'; } }; $sorted_list = $added_notes.result | Sort-Object -Descending {[Long]$_}; $curr_note_id = $sorted_list[0]; Run-Json @{ action = 'updateNoteFields'; version = 6; params = @{ note = @{ id = $curr_note_id; fields = @{ SentenceAudio = \"[sound:$media_name]\"; } } } }; Anki-Browse \"nid:$curr_note_id\";"
 ```
 
 temp field
 ```
-function Run-Json { param( $json_map ); $json = $json_map | ConvertTo-Json -Depth 5; $data = Invoke-RestMethod -Uri http://127.0.0.1:8765 -Method Post -ContentType 'application/json; charset=UTF-8' -Body $json; return $data; }; function Anki-Browse { param( $query ); Run-Json @{ action = 'guiBrowse'; version = 6; params = @{ query = $query; } }; }; Anki-Browse 'nid:1'; $media_name = '$input' | Split-Path -leaf; $added_notes = Run-Json @{ action = 'findNotes'; version = 6; params = @{ query = 'added:1'; } }; $sorted_list = $added_notes.result | Sort-Object -Descending {[Long]$_}; $curr_note_id = $sorted_list[0]; Run-Json @{ action = 'updateNoteFields'; version = 6; params = @{ note = @{ id = $curr_note_id fields = @{ SentenceAudio = "[sound:$media_name]" } } } }; Anki-Browse "nid:$curr_note_id";
+function Run-Json { param( $json_map ); $json = $json_map | ConvertTo-Json -Depth 5; $data = Invoke-RestMethod -Uri http://127.0.0.1:8765 -Method Post -ContentType 'application/json; charset=UTF-8' -Body $json; return $data; }; function Anki-Browse { param( $query ); Run-Json @{ action = 'guiBrowse'; version = 6; params = @{ query = $query; } }; }; Anki-Browse 'nid:1'; $media_name = '$input' | Split-Path -leaf; $added_notes = Run-Json @{ action = 'findNotes'; version = 6; params = @{ query = 'added:1'; } }; $sorted_list = $added_notes.result | Sort-Object -Descending {[Long]$_}; $curr_note_id = $sorted_list[0]; Run-Json @{ action = 'updateNoteFields'; version = 6; params = @{ note = @{ id = $curr_note_id; fields = @{ SentenceAudio = "[sound:$media_name]"; } } } }; Anki-Browse "nid:$curr_note_id";
 ```
 
 
@@ -309,9 +309,9 @@ function Run-Json { param( $json_map ); $json = $json_map | ConvertTo-Json -Dept
         version = 6;
         params = @{
             note = @{
-                id = $curr_note_id
+                id = $curr_note_id;
                 fields = @{
-                    SentenceAudio = "[sound:$media_name]"
+                    SentenceAudio = "[sound:$media_name]";
                 }
             }
         }
@@ -333,12 +333,12 @@ function Run-Json { param( $json_map ); $json = $json_map | ConvertTo-Json -Dept
 
 
 ```
--NoProfile -Command "function Run-Json { param( $json_map ); $json = $json_map | ConvertTo-Json -Depth 5; $data = Invoke-RestMethod -Uri http://127.0.0.1:8765 -Method Post -ContentType 'application/json; charset=UTF-8' -Body $json; return $data; }; function Anki-Browse { param( $query ); Run-Json @{ action = 'guiBrowse'; version = 6; params = @{ query = $query; } }; }; Anki-Browse 'nid:1'; $clipboard = (Get-Clipboard | where{$_ -ne ''}) -join ''; $added_notes = Run-Json @{ action = 'findNotes'; version = 6; params = @{ query = 'added:1'; } }; $sorted_list = $added_notes.result | Sort-Object -Descending {[Long]$_}; $curr_note_id = $sorted_list[0]; $curr_note_data = Run-Json @{ action = 'notesInfo'; version = 6; params = @{ notes = @($curr_note_id); } }; $curr_note_sent = $curr_note_data.result.fields.Sentence.value; $result_sent = ''; if ($curr_note_sent -match '<b>(?<bolded>.+)</b>') { $bolded = $matches['bolded']; $result_sent = $clipboard.replace($bolded, \"<b>$bolded</b>\") } else { $result_sent = $clipboard; }; Run-Json @{ action = 'updateNoteFields'; version = 6; params = @{ note = @{ id = $curr_note_id; fields = @{ Sentence = $result_sent; SentenceReading = ''; } } } }; Anki-Browse \"nid:$curr_note_id\";"
+-NoProfile -Command "function Run-Json { param( $json_map ); $json = $json_map | ConvertTo-Json -Depth 5; $data = Invoke-RestMethod -Uri http://127.0.0.1:8765 -Method Post -ContentType 'application/json; charset=UTF-8' -Body $json; return $data; }; function Anki-Browse { param( $query ); Run-Json @{ action = 'guiBrowse'; version = 6; params = @{ query = $query; } }; }; Anki-Browse 'nid:1'; $clipboard = (Get-Clipboard | where{$_ -ne ''}) -join ''; $added_notes = Run-Json @{ action = 'findNotes'; version = 6; params = @{ query = 'added:1'; } }; $sorted_list = $added_notes.result | Sort-Object -Descending {[Long]$_}; $curr_note_id = $sorted_list[0]; $curr_note_data = Run-Json @{ action = 'notesInfo'; version = 6; params = @{ notes = @($curr_note_id); } }; $curr_note_sent = $curr_note_data.result.fields.Sentence.value; $result_sent = ''; if ($curr_note_sent -match '<b>(?<bolded>.+)</b>') { $bolded = $matches['bolded']; $result_sent = $clipboard.replace($bolded, \"<b>$bolded</b>\"); } else { $result_sent = $clipboard; }; Run-Json @{ action = 'updateNoteFields'; version = 6; params = @{ note = @{ id = $curr_note_id; fields = @{ Sentence = $result_sent; SentenceReading = ''; } } } }; Anki-Browse \"nid:$curr_note_id\";"
 ```
 
 temp field
 ```
-function Run-Json { param( $json_map ); $json = $json_map | ConvertTo-Json -Depth 5; $data = Invoke-RestMethod -Uri http://127.0.0.1:8765 -Method Post -ContentType 'application/json; charset=UTF-8' -Body $json; return $data; }; function Anki-Browse { param( $query ); Run-Json @{ action = 'guiBrowse'; version = 6; params = @{ query = $query; } }; }; Anki-Browse 'nid:1'; $clipboard = (Get-Clipboard | where{$_ -ne ''}) -join ''; $added_notes = Run-Json @{ action = 'findNotes'; version = 6; params = @{ query = 'added:1'; } }; $sorted_list = $added_notes.result | Sort-Object -Descending {[Long]$_}; $curr_note_id = $sorted_list[0]; $curr_note_data = Run-Json @{ action = 'notesInfo'; version = 6; params = @{ notes = @($curr_note_id); } }; $curr_note_sent = $curr_note_data.result.fields.Sentence.value; $result_sent = ''; if ($curr_note_sent -match '<b>(?<bolded>.+)</b>') { $bolded = $matches['bolded']; $result_sent = $clipboard.replace($bolded, "<b>$bolded</b>") } else { $result_sent = $clipboard; }; Run-Json @{ action = 'updateNoteFields'; version = 6; params = @{ note = @{ id = $curr_note_id; fields = @{ Sentence = $result_sent; SentenceReading = ''; } } } }; Anki-Browse "nid:$curr_note_id";
+function Run-Json { param( $json_map ); $json = $json_map | ConvertTo-Json -Depth 5; $data = Invoke-RestMethod -Uri http://127.0.0.1:8765 -Method Post -ContentType 'application/json; charset=UTF-8' -Body $json; return $data; }; function Anki-Browse { param( $query ); Run-Json @{ action = 'guiBrowse'; version = 6; params = @{ query = $query; } }; }; Anki-Browse 'nid:1'; $clipboard = (Get-Clipboard | where{$_ -ne ''}) -join ''; $added_notes = Run-Json @{ action = 'findNotes'; version = 6; params = @{ query = 'added:1'; } }; $sorted_list = $added_notes.result | Sort-Object -Descending {[Long]$_}; $curr_note_id = $sorted_list[0]; $curr_note_data = Run-Json @{ action = 'notesInfo'; version = 6; params = @{ notes = @($curr_note_id); } }; $curr_note_sent = $curr_note_data.result.fields.Sentence.value; $result_sent = ''; if ($curr_note_sent -match '<b>(?<bolded>.+)</b>') { $bolded = $matches['bolded']; $result_sent = $clipboard.replace($bolded, "<b>$bolded</b>"); } else { $result_sent = $clipboard; }; Run-Json @{ action = 'updateNoteFields'; version = 6; params = @{ note = @{ id = $curr_note_id; fields = @{ Sentence = $result_sent; SentenceReading = ''; } } } }; Anki-Browse "nid:$curr_note_id";
 ```
 
 
@@ -416,7 +416,7 @@ function Run-Json { param( $json_map ); $json = $json_map | ConvertTo-Json -Dept
     if ($curr_note_sent -match '<b>(?<bolded>.+)</b>') {
         $bolded = $matches['bolded'];
         # may not replace anything
-        $result_sent = $clipboard.replace($bolded, "<b>$bolded</b>")
+        $result_sent = $clipboard.replace($bolded, "<b>$bolded</b>");
     } else {
         # default
         $result_sent = $clipboard;
