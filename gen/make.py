@@ -7,7 +7,7 @@ from jinja2 import Environment, FileSystemLoader, select_autoescape, StrictUndef
 from fields import FIELDS
 
 rx_MORE_THAN_ONE_NEWLINE = re.compile(r"[\n]+")
-rx_COMMENT = re.compile(r"\n\s*#.*\n")
+rx_COMMENT = re.compile(r"\n\s*#.*")
 rx_TRAILING_WHITESPACE = re.compile(r"\n\s*")
 rx_SKIP_NEWLINE = re.compile(r"\s*`\s*\n")
 
