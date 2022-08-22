@@ -1,6 +1,6 @@
-
 import os
 import re
+import argparse
 
 from jinja2 import Environment, FileSystemLoader, select_autoescape, StrictUndefined
 
@@ -17,9 +17,7 @@ class Generator:
     handles file generation with jinja2, sass, or just copying
     """
 
-    def __init__(
-        self, jinja_root_folder: str = ""
-    ):
+    def __init__(self, jinja_root_folder: str = ""):
         self.jinja_root_folder = jinja_root_folder
         self.env = Environment(
             loader=FileSystemLoader(jinja_root_folder),
@@ -28,18 +26,24 @@ class Generator:
             # lstrip_blocks = True,
         )
 
-        #filters = {
+        # filters = {
         #    # https://eengstrom.github.io/musings/add-bitwise-operations-to-ansible-jinja2
         #    "sharex_arg": self.sharex_argument,
         #    "sharex_post": self.sharex_post_processing,
-        #}
-        #for k, v in filters.items():
+        # }
+        # for k, v in filters.items():
         #    self.env.filters[k] = v
 
-        with open(os.path.join("..", "..", "jp-mining-note", "yomichan_templates", "top.txt")) as f:
+        with open(
+            os.path.join("..", "..", "jp-mining-note", "yomichan_templates", "top.txt")
+        ) as f:
             top = f.read()
 
-        with open(os.path.join("..", "..", "jp-mining-note", "yomichan_templates", "bottom.txt")) as f:
+        with open(
+            os.path.join(
+                "..", "..", "jp-mining-note", "yomichan_templates", "bottom.txt"
+            )
+        ) as f:
             bottom = f.read()
 
         self.data = {
@@ -60,11 +64,13 @@ class Generator:
         input and output is rooted at (repo root)/gen by default (ran under (root)/gen)
         """
 
+        print("creating output", output_file)
+
         template = self.env.get_template(input_file)
         result = template.render(self.data)
         # output_file_path = os.path.join(self.root_folder, output_file)
 
-        #if sharex:
+        # if sharex:
         #    self.sharex_post_processing(result)
 
         with open(output_file, "w") as file:
@@ -107,11 +113,28 @@ class Generator:
         return c
 
 
+def get_args():
+    parser = argparse.ArgumentParser()
+
+    parser.add_argument(
+        "-s",
+        "--sharex-only",
+        action="store_true",
+    )
+
+    return parser.parse_args()
+
+
 def main():
+    args = get_args()
+
     generator = Generator()
 
     # TODO change to automated with _
-    files = ["_Importing.md", "_Setup.md", "_PersonalSetup.md", "_Sharex.md"]
+    if args.sharex_only:
+        files = ["_Sharex.md"]
+    else:
+        files = ["_Importing.md", "_Setup.md", "_PersonalSetup.md", "_Sharex.md"]
 
     for file in files:
         input_file = file
@@ -120,7 +143,5 @@ def main():
         generator.generate(input_file, output_file)
 
 
-
 if __name__ == "__main__":
     main()
-
