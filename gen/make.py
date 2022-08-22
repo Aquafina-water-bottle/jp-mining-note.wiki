@@ -110,7 +110,7 @@ class Generator:
         """
 
         c = self.sharex_post_processing(sharex_code)
-        c = '-NoProfile -Command "' + c.replace('"', '\\"') + '"'
+        c = '-NoProfile -Command "' + c.replace('"', '`"') + '"'
 
         return c
 
