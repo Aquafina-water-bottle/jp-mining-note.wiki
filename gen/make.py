@@ -34,17 +34,20 @@ class Generator:
         # for k, v in filters.items():
         #    self.env.filters[k] = v
 
-        with open(
-            os.path.join("..", "..", "jp-mining-note", "yomichan_templates", "top.txt")
-        ) as f:
-            top = f.read()
+        top = ""
+        bottom = ""
+        if not sharex_only:
+            with open(
+                os.path.join("..", "..", "jp-mining-note", "yomichan_templates", "top.txt")
+            ) as f:
+                top = f.read()
 
-        with open(
-            os.path.join(
-                "..", "..", "jp-mining-note", "yomichan_templates", "bottom.txt"
-            )
-        ) as f:
-            bottom = f.read()
+            with open(
+                os.path.join(
+                    "..", "..", "jp-mining-note", "yomichan_templates", "bottom.txt"
+                )
+            ) as f:
+                bottom = f.read()
 
         self.data = {
             "FIELDS": FIELDS,
