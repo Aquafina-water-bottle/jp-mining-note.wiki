@@ -1,0 +1,22 @@
+
+{% macro sharex_display(text) %}
+```
+{% autoescape false -%}
+{{ sharex_arg(text) }}
+{%- endautoescape %}
+```
+
+<details>
+<summary><i>Click here to see the original code.</i></summary>
+
+{% autoescape false -%}
+{%- filter indent(4) -%}
+{{ text }}
+{%- endfilter -%}
+{%- endautoescape %}
+
+</details>
+<br>
+
+{% endmacro %}
+
