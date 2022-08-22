@@ -80,7 +80,7 @@ Run-Json @{
         note = @{
             id = $curr_note_id
             fields = @{
-                Picture = "<img src=\"$media_name\">"
+                Picture = "<img src=`"$media_name`">";
             }
         }
     }
@@ -144,8 +144,8 @@ Run-Json @{
         note = @{
             id = $curr_note_id
             fields = @{
-                Picture = "<img src=\"$media_name\">"
-                AdditionalNotes = $clipboard
+                Picture = "<img src=`"$media_name`">";
+                AdditionalNotes = $clipboard;
             }
         }
     }
