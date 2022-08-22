@@ -113,7 +113,7 @@ The important things to change in the config are `generate_on_note_add`,
             "Word"
         ],
         "styles": {
-            "&#42780;": "<span class=\"downstep\">&#42780;</span>",
+            "&#42780;": "<span class=\"downstep\"><span class=\"downstep-inner\">&#42780;</span></span>",
             "class=\"overline\"": "style=\"text-decoration:overline;\" class=\"pitchoverline\""
         },
         "use_hiragana": false,
