@@ -86,7 +86,7 @@ Run-Json @{
     }
 };
 
-if ($media_name -match '(?<tag>.+)_.*')) {
+if ($media_name -match '(?<tag>.+)_.*') {
     $tag = $matches['tag']
 }
 
@@ -151,7 +151,7 @@ Run-Json @{
     }
 };
 
-if ($media_name -match '(?<tag>.+)_.*')) {
+if ($media_name -match '(?<tag>.+)_.*') {
     $tag = $matches['tag'];
 }
 
