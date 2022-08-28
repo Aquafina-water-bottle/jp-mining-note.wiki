@@ -156,7 +156,7 @@ FIELDS = {
     "PASilence": {
         "auto_fill": True,
         "customize": False,
-        "setup": "[sound:silence.wav]",
+        "setup": "[sound:_silence.wav]",
     },
 
     "FrequenciesStylized": {

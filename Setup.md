@@ -193,7 +193,7 @@ To edit the fields that Yomichan will automatically fill out, do the following:
 | WordAudio | `{audio}` |
 | SentenceAudio |  |
 | PAGraphs | `{jpmn-pitch-accent-graphs}` |
-| PASilence | `[sound:silence.wav]` |
+| PASilence | `[sound:_silence.wav]` |
 | FrequenciesStylized | `{jpmn-frequencies}` |
 | SecondaryDefinition | `{jpmn-secondary-definition}` |
 | ExtraDefinitions | `{jpmn-extra-definitions}` |

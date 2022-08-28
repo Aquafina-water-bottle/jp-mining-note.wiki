@@ -285,7 +285,7 @@ li.definition-item[data-dictionary='新和英'] {
 | WordAudio | `{audio}` |
 | SentenceAudio |  |
 | PAGraphs | `{jpmn-pitch-accent-graphs}` |
-| PASilence | `[sound:silence.wav]` |
+| PASilence | `[sound:_silence.wav]` |
 | FrequenciesStylized | `{jpmn-frequencies}` |
 | SecondaryDefinition | `{jpmn-secondary-definition}` |
 | ExtraDefinitions | `{jpmn-extra-definitions}` |
