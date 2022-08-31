@@ -390,8 +390,6 @@ To make the new markers usable, do the following:
   **resetting the templates** (bottom right corner, red button)
   unless you know exactly what you are doing.
 
-(TODO gif)
-
 After resetting the templates,
 **without** removing any of the existing template code,
 add the following template code as follows:
@@ -793,7 +791,10 @@ add the following template code as follows:
    <br>
 
 
-(TODO gif)
+
+https://user-images.githubusercontent.com/17107540/187789174-f7f71429-1990-49aa-b99a-0aa74e4ff12c.mp4
+
+
 
 
 If you want the first definition you see (PrimaryDefinition) to be monolingual,
