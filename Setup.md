@@ -795,6 +795,8 @@ add the following template code as follows:
    <br>
 
 
+https://user-images.githubusercontent.com/17107540/187789174-f7f71429-1990-49aa-b99a-0aa74e4ff12c.mp4
+
 
 If you want the first definition you see (PrimaryDefinition) to be monolingual,
 change the following line:
