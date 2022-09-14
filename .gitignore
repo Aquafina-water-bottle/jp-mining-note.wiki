@@ -190,3 +190,4 @@ lib/
 bin/
 pyvenv.cfg
 .nvimrc
+tmp/
